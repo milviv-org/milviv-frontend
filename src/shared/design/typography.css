@@ -30,6 +30,12 @@
   font: var(--font-h3);
 }
 
+/* Название продукта. Логотипа нет: его заменяет шрифт. */
+.mv-wordmark {
+  font: 800 17px/24px var(--font-sans);
+  letter-spacing: 0.08em;
+}
+
 .mv-small {
   font: var(--font-small);
 }

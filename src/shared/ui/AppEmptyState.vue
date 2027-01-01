@@ -1,7 +1,10 @@
 <script setup lang="ts">
-defineProps<{
+const { page } = defineProps<{
   title: string
   text?: string
+  /** Сообщение занимает всю страницу: название становится её заголовком. */
+  page?: boolean
+  tone?: 'danger'
 }>()
 
 defineSlots<{
@@ -12,9 +15,9 @@ defineSlots<{
 </script>
 
 <template>
-  <div class="mv-empty">
+  <div class="mv-empty" :class="{ 'mv-empty--page': page }" :data-tone="tone">
     <span class="mv-empty__icon" aria-hidden="true"><slot name="icon" /></span>
-    <h3 class="mv-empty__title">{{ title }}</h3>
+    <component :is="page ? 'h1' : 'h3'" class="mv-empty__title">{{ title }}</component>
     <p v-if="text" class="mv-empty__text">{{ text }}</p>
     <slot />
   </div>
@@ -41,6 +44,16 @@ defineSlots<{
   border-radius: 50%;
   background: var(--color-surface-hover);
   color: var(--color-text-muted);
+}
+
+.mv-empty[data-tone='danger'] .mv-empty__icon {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Родитель — колонка flex: сообщение встаёт по центру свободного места. */
+.mv-empty--page {
+  margin: auto;
 }
 
 .mv-empty__title {

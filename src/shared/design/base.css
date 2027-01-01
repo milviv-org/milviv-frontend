@@ -43,6 +43,13 @@ textarea {
 
 a {
   color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
 }
 
 /* Кольцо фокуса видно только при работе с клавиатуры. */

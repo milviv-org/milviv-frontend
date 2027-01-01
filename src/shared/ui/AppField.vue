@@ -17,7 +17,8 @@ const messageId = `${id}-message`
 /** Атрибуты, которые связывают поле с подписью и сообщением. */
 const control = computed(() => ({
   id,
-  'aria-invalid': error ? true : undefined,
+  // Ключа нет вовсе, чтобы форма могла отметить поле без своего текста ошибки.
+  ...(error && { 'aria-invalid': true }),
   'aria-describedby': error || hint ? messageId : undefined,
 }))
 </script>
@@ -29,7 +30,10 @@ const control = computed(() => ({
       <span v-if="optional" class="mv-field__optional">— необязательно</span>
     </label>
     <slot :control />
-    <p v-if="error" :id="messageId" class="mv-field__error"><IconCircleAlert />{{ error }}</p>
+    <p v-if="error" :id="messageId" class="mv-field__error">
+      <IconCircleAlert />
+      <span>{{ error }} <slot name="error-action" /></span>
+    </p>
     <p v-else-if="hint" :id="messageId" class="mv-field__hint">{{ hint }}</p>
   </div>
 </template>
