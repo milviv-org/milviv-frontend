@@ -1,0 +1,44 @@
+/* Стили текста из дизайн-системы: одна переменная задаёт вес, размер, интерлиньяж и шрифт. */
+:root {
+  --font-display: 700 32px/40px var(--font-sans);
+  --font-h1: 700 24px/32px var(--font-sans);
+  --font-h2: 650 20px/28px var(--font-sans);
+  --font-h3: 600 17px/24px var(--font-sans);
+  --font-body: 450 15px/24px var(--font-sans);
+  --font-body-strong: 600 15px/24px var(--font-sans);
+  --font-small: 450 13px/20px var(--font-sans);
+  --font-label: 600 13px/20px var(--font-sans);
+  --font-caption: 600 12px/16px var(--font-sans);
+}
+
+.mv-display {
+  font: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.mv-h1 {
+  font: var(--font-h1);
+  letter-spacing: -0.015em;
+}
+
+.mv-h2 {
+  font: var(--font-h2);
+  letter-spacing: -0.01em;
+}
+
+.mv-h3 {
+  font: var(--font-h3);
+}
+
+.mv-small {
+  font: var(--font-small);
+}
+
+.mv-muted {
+  color: var(--color-text-muted);
+}
+
+/* Баллы, даты и время: цифры одной ширины не дрожат при изменении. */
+.mv-num {
+  font-variant-numeric: tabular-nums;
+}

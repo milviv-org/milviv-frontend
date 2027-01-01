@@ -1,6 +1,7 @@
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
 import boundaries from 'eslint-plugin-boundaries'
 import { importX } from 'eslint-plugin-import-x'
+import tseslint from 'typescript-eslint'
 
 // Кому что можно импортировать. Таблица и причины — docs/design/0007-eslint.md.
 
@@ -54,6 +55,8 @@ export default {
   files: ['src/**/*.{ts,vue}'],
   ignores: ['**/*.test.ts'],
   plugins: { boundaries, 'import-x': importX },
+  // Этим парсером no-cycle читает <script lang="ts"> в импортируемых .vue.
+  languageOptions: { parserOptions: { parser: tseslint.parser } },
   settings: {
     'import/resolver': { typescript: { project: TS_PROJECT } },
     'import-x/resolver-next': [createTypeScriptImportResolver({ project: TS_PROJECT })],

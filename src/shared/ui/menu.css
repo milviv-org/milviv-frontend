@@ -1,0 +1,62 @@
+/* Общий вид выпадающих панелей: AppMenu и AppSelect. */
+.mv-menu {
+  z-index: calc(var(--z-modal) + 1); /* Список бывает и внутри окна, --z-dropdown был бы под ним. */
+  min-width: 220px;
+  padding: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow:
+    var(--shadow-2),
+    0 0 0 1px var(--color-border);
+  color: var(--color-text);
+  animation: mv-drop-in var(--duration-base) var(--ease-enter);
+}
+
+.mv-menu[data-state='closed'] {
+  animation: mv-fade-out var(--duration-fast) var(--ease-exit);
+}
+
+.mv-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  font: var(--font-body);
+  cursor: pointer;
+  user-select: none;
+}
+
+.mv-menu__item .mv-icon {
+  color: var(--color-text-muted);
+}
+
+/* Reka UI отмечает пункт и под курсором, и при выборе стрелками. Кольцо фокуса не нужно. */
+.mv-menu__item[data-highlighted] {
+  outline: none;
+  background: var(--color-surface-hover);
+}
+
+.mv-menu__item:active {
+  background: var(--color-surface-active);
+}
+
+.mv-menu__item[data-disabled] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+}
+
+.mv-menu__text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (width < 768px) {
+  .mv-menu__item {
+    height: var(--touch-target);
+  }
+}

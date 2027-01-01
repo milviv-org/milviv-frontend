@@ -1,0 +1,95 @@
+/* Общий вид AppDialog и AppConfirm. Подложка нужна ещё и AppDrawer. */
+.mv-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--color-overlay);
+  backdrop-filter: blur(var(--blur-overlay));
+  animation: mv-fade-in var(--duration-slow) var(--ease-enter);
+}
+
+.mv-overlay[data-state='closed'] {
+  animation: mv-fade-out var(--duration-base) var(--ease-exit);
+}
+
+.mv-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  width: min(480px, calc(100% - 2 * var(--space-4)));
+  height: fit-content;
+  max-height: calc(100% - 2 * var(--space-6));
+  margin: auto;
+  border-radius: var(--radius-xl);
+  outline: none;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-3);
+  animation: mv-modal-in var(--duration-slow) var(--ease-enter);
+}
+
+.mv-modal[data-state='closed'] {
+  animation: mv-modal-out var(--duration-base) var(--ease-exit);
+}
+
+.mv-modal--sm {
+  width: min(400px, calc(100% - 2 * var(--space-4)));
+}
+
+.mv-modal__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6) 0;
+}
+
+.mv-modal__title {
+  font: var(--font-h2);
+  letter-spacing: -0.01em;
+}
+
+.mv-modal__head .mv-btn {
+  margin: -6px -10px 0 0;
+}
+
+.mv-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-6);
+  overflow-y: auto;
+}
+
+.mv-modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6) var(--space-6);
+}
+
+@keyframes mv-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12px * var(--mv-motion))) scale(calc(1 - 0.02 * var(--mv-motion)));
+  }
+}
+
+@keyframes mv-modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(12px * var(--mv-motion))) scale(calc(1 - 0.02 * var(--mv-motion)));
+  }
+}
+
+/* Кнопки во всю ширину, главная сверху. */
+@media (width < 768px) {
+  .mv-modal__foot {
+    flex-direction: column-reverse;
+  }
+
+  .mv-modal__foot .mv-btn {
+    width: 100%;
+  }
+}

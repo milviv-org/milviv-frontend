@@ -59,6 +59,7 @@ export default defineConfig(
       'vue/multi-word-component-names': ['error', { ignores: ['App'] }],
       'vue/no-undef-components': ['error', { ignorePatterns: ['RouterLink', 'RouterView'] }],
       'vue/no-v-html': 'error',
+      'vue/require-default-prop': 'off', // `?` в типе уже говорит, что значения может не быть.
     },
   },
   {

@@ -1,0 +1,37 @@
+/*
+ * Анимации умножают сдвиг и масштаб на --mv-motion. Если в системе включено «уменьшить движение»,
+ * множитель равен нулю, и остаётся только затухание. Компонентам отдельные правила не нужны.
+ */
+:root {
+  --mv-motion: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mv-motion: 0;
+    --duration-fast: 1ms;
+    --duration-base: 120ms;
+    --duration-slow: 120ms;
+    --duration-count: 1ms;
+  }
+}
+
+@keyframes mv-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mv-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Меню и список выпадают от своей кнопки. */
+@keyframes mv-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-4px * var(--mv-motion))) scale(calc(1 - 0.03 * var(--mv-motion)));
+  }
+}

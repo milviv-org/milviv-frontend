@@ -1,0 +1,105 @@
+<script setup lang="ts" generic="Value extends string">
+import {
+  SelectContent,
+  SelectItem,
+  SelectItemIndicator,
+  SelectItemText,
+  SelectPortal,
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+  SelectViewport,
+} from 'reka-ui'
+import IconCheck from '~icons/lucide/check'
+import IconChevronDown from '~icons/lucide/chevron-down'
+
+import AppField from './AppField.vue'
+import { findValue, type ChoiceOption } from './choice-option'
+
+const { options } = defineProps<{
+  options: readonly ChoiceOption<Value>[]
+  label: string
+  placeholder?: string
+  hint?: string
+  error?: string
+  optional?: boolean
+  disabled?: boolean
+}>()
+
+const model = defineModel<Value | null>({ required: true })
+
+function onSelect(value: unknown) {
+  model.value = findValue(options, value) ?? null
+}
+</script>
+
+<template>
+  <AppField v-slot="{ control }" :label :hint :error :optional>
+    <SelectRoot :model-value="model" :disabled @update:model-value="onSelect">
+      <SelectTrigger class="mv-input mv-select" v-bind="control">
+        <SelectValue class="mv-select__value" :placeholder />
+        <IconChevronDown />
+      </SelectTrigger>
+      <SelectPortal>
+        <SelectContent
+          class="mv-menu mv-select__list"
+          position="popper"
+          :side-offset="4"
+          :collision-padding="8"
+        >
+          <SelectViewport>
+            <SelectItem
+              v-for="option in options"
+              :key="option.value"
+              class="mv-menu__item"
+              :value="option.value"
+              :disabled="option.disabled"
+            >
+              <SelectItemText class="mv-menu__text">{{ option.label }}</SelectItemText>
+              <SelectItemIndicator class="mv-select__mark"><IconCheck /></SelectItemIndicator>
+            </SelectItem>
+          </SelectViewport>
+        </SelectContent>
+      </SelectPortal>
+    </SelectRoot>
+  </AppField>
+</template>
+
+<style src="./menu.css"></style>
+
+<style>
+.mv-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mv-select[data-placeholder],
+.mv-select .mv-icon {
+  color: var(--color-text-muted);
+}
+
+.mv-select__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mv-select__list {
+  width: var(--reka-select-trigger-width);
+  max-height: min(320px, var(--reka-select-content-available-height));
+}
+
+.mv-select__mark {
+  --mv-icon-size: 16px;
+
+  display: flex;
+}
+
+.mv-select__mark .mv-icon {
+  color: var(--color-accent);
+}
+</style>

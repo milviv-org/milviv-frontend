@@ -2,7 +2,7 @@
 
 Веб-клиент MILVIV: цели, проекты и задачи с баллами и наградами.
 
-**Сейчас:** этап 2 из 13, фундамент. Экранов ещё нет. [Все этапы](docs/projects/2027-01-02-stages.md).
+**Сейчас:** этап 3 из 13, UI-kit. Экранов ещё нет. [Все этапы](docs/projects/2027-01-02-stages.md).
 
 ## Запуск
 
@@ -13,6 +13,8 @@ corepack pnpm install
 corepack pnpm dev     # приложение
 corepack pnpm check   # всё, что проверяет CI
 ```
+
+Все компоненты показаны на `http://localhost:5173/ui-kit.html`.
 
 Бэкенд ожидается на `http://localhost:8080`. Другой адрес укажите в `.env.local` по образцу `.env.example`.
 
