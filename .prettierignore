@@ -1,0 +1,5 @@
+dist
+coverage
+pnpm-lock.yaml
+# Токены приходят из дизайн-системы 1:1 — форматирование мешало бы сверять.
+src/shared/design/tokens.css

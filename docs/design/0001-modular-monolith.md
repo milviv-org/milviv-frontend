@@ -1,6 +1,6 @@
 # 0001. Модульный монолит по контекстам
 
-Статус: предложено, 2027-01-02. Варианты: [architecture-options](../projects/2027-01-02-architecture-options.md).
+Статус: принято, 2027-01-02. Варианты: [architecture-options](../projects/2027-01-02-architecture-options.md).
 
 ## Решение
 
