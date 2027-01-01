@@ -1,5 +1,12 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { AppUiProvider } from '@/shared/ui'
+import { useTheme } from '@/shared/vue/theme'
+
+useTheme()
+</script>
 
 <template>
-  <h1>MILVIV</h1>
+  <AppUiProvider>
+    <h1 class="mv-h1">MILVIV</h1>
+  </AppUiProvider>
 </template>

@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 
 import vue from '@vitejs/plugin-vue'
+import icons from 'unplugin-icons/vite'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
 
@@ -8,7 +9,11 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'DEV_')
 
   return {
-    plugins: [vue()],
+    plugins: [
+      vue(),
+      // `~icons/lucide/plus` — компонент. В сборку попадают только импортированные иконки.
+      icons({ compiler: 'vue3', defaultClass: 'mv-icon' }),
+    ],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
@@ -26,6 +31,7 @@ export default defineConfig(({ mode }) => {
     },
     build: { target: 'es2022' },
     test: {
+      // Тесту компонента DOM включает первая строка файла: // @vitest-environment happy-dom
       environment: 'node',
       include: ['src/**/*.test.ts'],
       restoreMocks: true,
