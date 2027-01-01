@@ -1,0 +1,42 @@
+import { daysBetween, todayUtc, type IsoDate } from '../kernel/iso-date'
+import { toLocalTime } from '../kernel/local-time'
+import { countOf } from './number'
+
+// IsoDate — полночь UTC, поэтому и форматируем в UTC: иначе к западу от Гринвича дата съедет на день.
+const formatter = (options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat('ru-RU', { ...options, timeZone: 'UTC' })
+
+const long = formatter({ weekday: 'short', day: 'numeric', month: 'long' })
+const dayMonth = formatter({ day: 'numeric', month: 'long' })
+const short = formatter({ day: 'numeric', month: 'short' })
+
+/** «чт, 22 октября», для другого года — «пт, 22 октября 2027» */
+export function formatDate(date: IsoDate, today = todayUtc()): string {
+  return long.format(Date.parse(date)) + otherYear(date, today)
+}
+
+/** «22 октября» */
+export function formatDayMonth(date: IsoDate, today = todayUtc()): string {
+  return dayMonth.format(Date.parse(date)) + otherYear(date, today)
+}
+
+/** «сегодня», «завтра», «до 31 окт», «просрочено на 2 дня» */
+export function formatDeadline(deadline: IsoDate, today = todayUtc()): string {
+  const days = daysBetween(today, deadline)
+  if (days === 0) return 'сегодня'
+  if (days === 1) return 'завтра'
+  if (days < 0) return `просрочено на ${countOf(-days, ['день', 'дня', 'дней'])}`
+  return `до ${short.format(Date.parse(deadline)).replace('.', '')}${otherYear(deadline, today)}`
+}
+
+/** Момент в прошлом: «сегодня, 09:10» или «пн, 19 октября» */
+export function formatMoment(instant: string, now = new Date()): string {
+  const { date, time } = toLocalTime(instant)
+  const today = toLocalTime(now).date
+  return date === today ? `сегодня, ${time}` : formatDate(date, today)
+}
+
+function otherYear(date: IsoDate, today: IsoDate): string {
+  const year = date.slice(0, 4)
+  return year === today.slice(0, 4) ? '' : ` ${year}`
+}

@@ -3,6 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "src/app/**/main.ts"
+  ],
   "packageManager": "pnpm@11.28.6",
   "engines": {
     "node": ">=22.12.0"
@@ -20,6 +24,7 @@
     "check": "prettier --check . && eslint . && vue-tsc --build && vitest run && vite build"
   },
   "dependencies": {
+    "@internationalized/date": "3.12.4",
     "@vueuse/core": "^14.4.0",
     "reka-ui": "^2.13.2",
     "valibot": "^1.6.0",

@@ -3,7 +3,9 @@ import { ref } from 'vue'
 
 import {
   AppCheckbox,
+  AppDatePicker,
   AppInput,
+  AppSearch,
   AppSelect,
   AppSwitch,
   AppTextarea,
@@ -16,6 +18,8 @@ const REPEATS: readonly ChoiceOption<'none' | 'daily' | 'weekly'>[] = [
   { value: 'weekly', label: 'Каждую неделю' },
 ]
 
+const query = ref<string | null>(null)
+const date = ref<string | null>(null)
 const title = ref('')
 const email = ref('ivan@')
 const note = ref('')
@@ -39,6 +43,8 @@ const sound = ref(true)
         :options="REPEATS"
       />
       <AppInput v-model="title" label="Недоступно" disabled />
+      <AppDatePicker v-model="date" label="Дата" placeholder="Не задана" optional />
+      <AppSearch v-model="query" label="Поиск" placeholder="Найти" />
       <AppTextarea v-model="note" label="Заметка" optional />
       <AppSelect v-model="repeat" label="С ошибкой" error="Выберите повтор" :options="REPEATS" />
     </div>

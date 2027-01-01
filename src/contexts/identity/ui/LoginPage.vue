@@ -15,9 +15,10 @@ const email = ref('')
 const password = ref('')
 const passwordInput = useTemplateRef('passwordInput')
 
-const { submit, isSubmitting, errors, formError } = useSubmit(['email', 'password'], async () => {
+const credentials = () => ({ email: email.value, password: password.value })
+const { submit, isSubmitting, errors, formError } = useSubmit(credentials, async () => {
   try {
-    await session.signIn({ email: email.value, password: password.value })
+    await session.signIn(credentials())
   } catch (error) {
     if (isAppError(error, 'UNAUTHORIZED')) retypePassword()
     throw error

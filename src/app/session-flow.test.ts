@@ -1,11 +1,12 @@
 // @vitest-environment happy-dom
 // Вход, выход и защита страниц вместе: настоящие роутер, сессия и шина, подставной только HTTP.
 import { flushPromises } from '@vue/test-utils'
-import { beforeEach, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import { createMemoryHistory } from 'vue-router'
 
 import { createIdentity, type IdentityEvents } from '@/contexts/identity'
 import { createRewards } from '@/contexts/rewards'
+import { loadTasksPage } from '@/contexts/work'
 import type { HttpClient } from '@/shared/http/http-client'
 import { AppError } from '@/shared/kernel/app-error'
 import { createEventBus } from '@/shared/kernel/event-bus'
@@ -18,6 +19,8 @@ const anna = { id: '1', email: 'anna@example.ru', name: 'Анна' }
 const boris = { id: '2', email: 'boris@example.ru', name: 'Борис' }
 const credentials = { email: anna.email, password: 'milviv2026' }
 
+// Страница грузится отдельным файлом. Ждём её заранее, чтобы тесты не зависели от скорости машины.
+beforeAll(loadTasksPage, 30_000)
 beforeEach(() => toast.clear())
 
 /** `signedIn` — кого по cookie узнаёт сервер. */
@@ -59,8 +62,8 @@ it('гостя отправляет на вход, а потом возвращ�
   })
 
   await app.session.signIn(credentials)
-  await flushPromises()
-  expect(app.currentAddress()).toBe('/tasks?status=done')
+  // Страница грузится отдельным файлом, одного такта мало.
+  await vi.waitFor(() => expect(app.currentAddress()).toBe('/tasks?status=done'))
   expect(app.tabs.postMessage).toHaveBeenCalledOnce()
 })
 

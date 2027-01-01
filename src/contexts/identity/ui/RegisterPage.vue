@@ -14,9 +14,9 @@ const name = ref('')
 const email = ref('')
 const password = ref('')
 
-const { submit, isSubmitting, error, errors, formError } = useSubmit(
-  ['name', 'email', 'password'],
-  () => session.signUp({ name: name.value, email: email.value, password: password.value }),
+const account = () => ({ name: name.value, email: email.value, password: password.value })
+const { submit, isSubmitting, error, errors, formError } = useSubmit(account, () =>
+  session.signUp(account()),
 )
 </script>
 

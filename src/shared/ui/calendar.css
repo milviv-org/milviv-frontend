@@ -1,0 +1,142 @@
+.mv-date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: 40px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mv-date[data-placeholder],
+.mv-date .mv-icon {
+  --mv-icon-size: 16px;
+
+  color: var(--color-text-muted);
+}
+
+.mv-date__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mv-popover {
+  z-index: calc(var(--z-modal) + 1); /* Как и .mv-menu: открывается внутри окна. */
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  outline: none;
+  background: var(--color-surface-raised);
+  box-shadow:
+    var(--shadow-2),
+    0 0 0 1px var(--color-border);
+  animation: mv-drop-in var(--duration-base) var(--ease-enter);
+}
+
+.mv-popover[data-state='closed'] {
+  animation: mv-fade-out var(--duration-fast) var(--ease-exit);
+}
+
+.mv-date__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mv-chip {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-hover);
+  font: var(--font-label);
+  cursor: pointer;
+}
+
+.mv-chip:hover {
+  background: var(--color-surface-active);
+}
+
+.mv-chip[aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.mv-cal {
+  width: 280px;
+}
+
+.mv-cal table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mv-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.mv-cal__title {
+  font: var(--font-body-strong);
+}
+
+.mv-cal__title::first-letter {
+  text-transform: uppercase;
+}
+
+.mv-cal__row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.mv-cal__row + .mv-cal__row {
+  margin-top: 2px;
+}
+
+.mv-cal__row td {
+  padding: 0;
+}
+
+.mv-cal__dow {
+  padding: 0;
+  color: var(--color-text-muted);
+  font: 600 12px/28px var(--font-sans);
+  text-align: center;
+}
+
+.mv-cal__day {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  font: 500 13px/20px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.mv-cal__day:hover {
+  background: var(--color-surface-hover);
+}
+
+.mv-cal__day[data-outside-view] {
+  color: var(--color-text-muted);
+}
+
+/* Какой день считать сегодняшним, решает родитель, поэтому отметка Reka UI (data-today) не годится. */
+.mv-cal__day[data-current] {
+  box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.mv-cal__day[data-selected] {
+  background: var(--color-accent);
+  box-shadow: none;
+  color: var(--color-accent-contrast);
+  font-weight: 700;
+}
