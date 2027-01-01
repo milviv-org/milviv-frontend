@@ -1,0 +1,63 @@
+import { createRouter, type RouteRecordRaw, type Router, type RouterHistory } from 'vue-router'
+
+import { loadLoginPage, loadRegisterPage, type Session } from '@/contexts/identity'
+
+import NotFoundPage from './pages/NotFoundPage.vue'
+import SectionStub from './pages/SectionStub.vue'
+import { returnQuery } from './return-address'
+import { ALL_SECTIONS } from './sections'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    /** Название во вкладке браузера и в шапке телефона. */
+    title: string
+    /** Страница для тех, кто не вошёл. Меню на ней нет. */
+    guest?: boolean
+    /** Какой раздел выделить в меню. */
+    section?: string
+  }
+}
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/login',
+    name: 'login',
+    component: loadLoginPage,
+    meta: { title: 'Вход', guest: true },
+  },
+  {
+    path: '/register',
+    name: 'register',
+    component: loadRegisterPage,
+    meta: { title: 'Регистрация', guest: true },
+  },
+  // Готовый раздел заменяет заглушку своей страницей.
+  ...ALL_SECTIONS.map(({ name, path, title }) => ({
+    path,
+    name,
+    component: SectionStub,
+    meta: { title, section: name },
+  })),
+  {
+    path: '/:pathMatch(.*)*',
+    name: 'not-found',
+    component: NotFoundPage,
+    meta: { title: 'Страница не найдена' },
+  },
+]
+
+export function createAppRouter(session: Pick<Session, 'restore'>, history: RouterHistory): Router {
+  const router = createRouter({
+    history,
+    routes,
+    scrollBehavior: (_to, _from, savedPosition) => savedPosition ?? { top: 0 },
+  })
+
+  router.beforeEach(async (to) => {
+    const user = await session.restore()
+    if (to.meta.guest) return user ? { name: 'today' } : true
+    return user ? true : { name: 'login', query: returnQuery(to.fullPath) }
+  })
+
+  return router
+}

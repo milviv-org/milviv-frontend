@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { RouterLink, type RouteLocationRaw } from 'vue-router'
+
 import AppSpinner from './AppSpinner.vue'
 
 const {
   variant = 'secondary',
   size = 'md',
   loading,
+  to,
 } = defineProps<{
   /** `primary` — одно главное действие на экране, `danger` — только внутри AppConfirm. */
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
@@ -14,6 +17,8 @@ const {
   block?: boolean
   /** Квадратная кнопка для одной иконки. Обычно нужна AppIconButton. */
   square?: boolean
+  /** Адрес внутри приложения: кнопка становится ссылкой. */
+  to?: RouteLocationRaw
 }>()
 
 const emit = defineEmits<{ click: [event: MouseEvent] }>()
@@ -25,8 +30,9 @@ function onClick(event: MouseEvent) {
 </script>
 
 <template>
-  <button
-    type="button"
+  <component
+    :is="to ? RouterLink : 'button'"
+    v-bind="to ? { to } : { type: 'button' }"
     class="mv-btn"
     :class="[
       `mv-btn--${variant}`,
@@ -38,7 +44,7 @@ function onClick(event: MouseEvent) {
   >
     <AppSpinner v-if="loading" class="mv-btn__spinner" :size />
     <span class="mv-btn__content"><slot /></span>
-  </button>
+  </component>
 </template>
 
 <style>
@@ -55,6 +61,7 @@ function onClick(event: MouseEvent) {
   border: 0;
   border-radius: var(--radius-md);
   font: var(--font-body-strong);
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
@@ -96,7 +103,7 @@ function onClick(event: MouseEvent) {
   color: var(--color-accent-contrast);
 }
 
-.mv-btn--primary:hover:enabled {
+.mv-btn--primary:hover:not(:disabled) {
   background: var(--color-accent-hover);
 }
 
@@ -105,7 +112,7 @@ function onClick(event: MouseEvent) {
   color: var(--color-text);
 }
 
-.mv-btn--secondary:hover:enabled {
+.mv-btn--secondary:hover:not(:disabled) {
   background: var(--color-surface-active);
 }
 
@@ -114,12 +121,12 @@ function onClick(event: MouseEvent) {
   color: var(--color-text);
 }
 
-.mv-btn--ghost:hover:enabled,
+.mv-btn--ghost:hover:not(:disabled),
 .mv-btn--ghost[aria-expanded='true'] {
   background: var(--color-surface-hover);
 }
 
-.mv-btn--ghost:active:enabled {
+.mv-btn--ghost:active:not(:disabled) {
   background: var(--color-surface-active);
 }
 
@@ -128,11 +135,11 @@ function onClick(event: MouseEvent) {
   color: var(--color-danger-contrast);
 }
 
-.mv-btn--danger:hover:enabled {
+.mv-btn--danger:hover:not(:disabled) {
   background: var(--color-danger-hover);
 }
 
-.mv-btn:active:enabled:not([aria-busy='true']) {
+.mv-btn:active:not(:disabled):not([aria-busy='true']) {
   transform: scale(calc(1 - 0.03 * var(--mv-motion)));
 }
 

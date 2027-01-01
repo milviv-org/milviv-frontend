@@ -34,7 +34,24 @@ export function isAppError(error: unknown, code?: AppErrorCode): error is AppErr
   return error instanceof AppError && (code === undefined || error.code === code)
 }
 
-/** Бросает `VALIDATION`, если нарушено хотя бы одно правило. */
-export function assertValid(violations: readonly Violation[]): void {
-  if (violations.length > 0) throw new AppError('VALIDATION', violations)
+interface ValidationIssue {
+  readonly message: string
+  readonly path?: readonly { readonly key: unknown }[]
+}
+
+/** Так выглядит ответ `safeParse`. Сама библиотека проверки ядру не нужна. */
+type ValidationResult<Output> =
+  | { readonly success: true; readonly output: Output }
+  | { readonly success: false; readonly issues: readonly ValidationIssue[] }
+
+/** Возвращает проверенные данные или бросает `VALIDATION` с нарушениями по полям. */
+export function validOrThrow<Output>(result: ValidationResult<Output>): Output {
+  if (result.success) return result.output
+  throw new AppError(
+    'VALIDATION',
+    result.issues.map(({ message, path = [] }) => ({
+      field: path.map(({ key }) => String(key)).join('.'),
+      message,
+    })),
+  )
 }

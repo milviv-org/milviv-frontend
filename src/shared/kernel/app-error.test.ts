@@ -1,15 +1,18 @@
 import { expect, it } from 'vitest'
 
-import { AppError, assertValid, isAppError } from './app-error'
+import { AppError, isAppError, validOrThrow } from './app-error'
 
-it('пропускает данные без нарушений', () => {
-  expect(() => assertValid([])).not.toThrow()
+it('возвращает проверенные данные', () => {
+  expect(validOrThrow({ success: true, output: 'Читать' })).toBe('Читать')
 })
 
 it('превращает нарушения в ошибку VALIDATION', () => {
-  const violations = [{ field: 'title', message: 'Введите название' }]
-  expect(() => assertValid(violations)).toThrow(
-    expect.objectContaining({ code: 'VALIDATION', violations }),
+  const issues = [{ path: [{ key: 'title' }], message: 'Введите название' }]
+  expect(() => validOrThrow({ success: false, issues })).toThrow(
+    expect.objectContaining({
+      code: 'VALIDATION',
+      violations: [{ field: 'title', message: 'Введите название' }],
+    }),
   )
 })
 
