@@ -1,0 +1,39 @@
+/* Знаки календаря: точка срока и цвета состояний. Общие для месяца, недели и панели дня. */
+.mv-due-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mv-level);
+}
+
+/* Просрочка отличается не только цветом: у точки есть кольцо. */
+.mv-due-dot[data-overdue] {
+  background: var(--color-danger);
+  box-shadow: 0 0 0 2px var(--color-danger-soft);
+}
+
+.mv-mark-done {
+  color: var(--color-success);
+}
+
+.mv-mark-overdue {
+  color: var(--color-danger);
+}
+
+/* Число в кружке: сегодняшний день закрашен. */
+.mv-day-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 4px;
+  border-radius: var(--radius-full);
+  font: var(--font-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.mv-day-number[data-today] {
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+}

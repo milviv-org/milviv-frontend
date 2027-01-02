@@ -4,6 +4,8 @@ import type { Component } from 'vue'
 export interface TaskPanels {
   /** Под только что выполненной задачей. Свойства: `taskId`, `taskPage` — адрес её страницы. */
   readonly afterCompletion: Component
-  /** Раздел на странице задачи. Свойства: `taskId`, `status`. */
-  readonly onTaskPage: Component
+  /** Раздел «Планы» на странице задачи. Свойства: `taskId`, `taskTitle`, `status`. */
+  readonly plansSection: Component
+  /** Раздел «Рефлексия» там же. Свойства: `taskId`, `status`. */
+  readonly reflectionSection: Component
 }

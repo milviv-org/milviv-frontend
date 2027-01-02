@@ -1,0 +1,117 @@
+.mv-hours,
+.mv-timeline {
+  --mv-hour: 48px;
+}
+
+.mv-hours span {
+  display: block;
+  height: var(--mv-hour);
+  padding-right: var(--space-2);
+  color: var(--color-text-muted);
+  font: 450 11px/14px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  transform: translateY(-7px);
+}
+
+.mv-timeline {
+  position: relative;
+  height: calc(var(--hours) * var(--mv-hour));
+  background: linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 100% var(--mv-hour);
+}
+
+/* Место блока приходит из DayTimeline: --from и --length в часах, --slot из --slots. */
+.mv-block {
+  --mv-icon-size: 12px;
+  --mv-slot-width: calc((100% - 6px) / var(--slots));
+
+  position: absolute;
+  top: calc(var(--from) * var(--mv-hour) + 1px);
+  left: calc(3px + var(--mv-slot-width) * var(--slot));
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: calc(var(--mv-slot-width) - 2px);
+  height: calc(var(--length) * var(--mv-hour) - 2px);
+  padding: 3px 6px;
+  overflow: hidden;
+  border: 0;
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  font: 450 12px/15px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  container-type: inline-size;
+}
+
+.mv-block:hover {
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+
+.mv-block:focus-visible {
+  z-index: 1;
+  outline-offset: 1px;
+}
+
+.mv-block__time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* В узком блоке время обрезалось бы, а видно его и по шкале. */
+@container (width < 60px) {
+  .mv-block__time {
+    display: none;
+  }
+}
+
+.mv-block__title {
+  overflow-wrap: anywhere;
+}
+
+.mv-block[data-short] {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.mv-block[data-short] .mv-block__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mv-block--more {
+  align-items: center;
+  justify-content: center;
+  border-left-color: var(--color-border-strong);
+  background: var(--color-surface-active);
+  font-weight: 700;
+}
+
+.mv-timeline__now {
+  position: absolute;
+  top: calc(var(--from) * var(--mv-hour));
+  right: 0;
+  left: 0;
+  z-index: 1;
+  height: 2px;
+  background: var(--color-accent);
+  pointer-events: none;
+}
+
+.mv-timeline__now::before {
+  position: absolute;
+  top: -4px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: '';
+}

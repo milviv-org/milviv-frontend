@@ -11,6 +11,11 @@
   overflow-wrap: anywhere;
 }
 
+/* У закрытой задачи без планов раздела нет: место под него не оставляем. */
+.mv-detail__plans:not(:has(section)) {
+  display: none;
+}
+
 @media (width >= 1024px) {
   .mv-detail {
     grid-template-columns: minmax(0, 1fr) 336px;

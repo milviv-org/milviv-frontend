@@ -1,9 +1,9 @@
 import type { HttpClient } from '@/shared/http/http-client'
 import { AppError, isAppError } from '@/shared/kernel/app-error'
+import type { Difficulty } from '@/shared/kernel/difficulty'
 import type { IsoDate } from '@/shared/kernel/iso-date'
 
 import type { ProjectRepository } from '../application/ports'
-import type { Difficulty } from '../domain/difficulty'
 import type { Project } from '../domain/project'
 import type { ProjectDraft } from '../domain/project-draft'
 import type { WorkStatus } from '../domain/status'

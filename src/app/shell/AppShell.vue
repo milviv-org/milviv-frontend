@@ -5,6 +5,7 @@ import { ref } from 'vue'
 import type { User } from '@/contexts/identity'
 import { useRewards } from '@/contexts/rewards'
 
+import { PlanEditor } from '@/contexts/planning'
 import { WorkEditors } from '@/contexts/work'
 
 import AppSidebar from './AppSidebar.vue'
@@ -40,6 +41,7 @@ void useRewards().balance.refresh()
       <MoreDrawer v-model:open="isMoreOpen" :user />
     </template>
     <WorkEditors />
+    <PlanEditor />
   </div>
 </template>
 

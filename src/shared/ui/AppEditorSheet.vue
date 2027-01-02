@@ -13,12 +13,16 @@ const props = defineProps<{
   title: string
   /** «Сохранить», «Создать задачу» */
   action: string
-  /** Что изменили в другом месте: «Задачу «Читать»». */
-  subject: string
+  /** Что изменили в другом месте: «Задачу «Читать»». Не нужен, если у объекта нет версии. */
+  subject?: string
   form: EditorForm
 }>()
 
-defineSlots<{ default(): unknown }>()
+defineSlots<{
+  default(): unknown
+  /** Редкое действие слева от кнопок: «Удалить план». */
+  extra?(): unknown
+}>()
 
 // Форма создаётся один раз вместе с родителем и не подменяется.
 
@@ -34,6 +38,7 @@ const formId = useId()
       <p v-if="formError" class="mv-field__error" role="alert">{{ errorText(formError) }}</p>
     </form>
     <template #footer>
+      <slot name="extra" />
       <AppButton :disabled="isSubmitting" @click="open = false">Отмена</AppButton>
       <AppButton variant="primary" type="submit" :form="formId" :loading="isSubmitting">
         {{ action }}

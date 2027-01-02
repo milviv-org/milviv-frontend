@@ -1,6 +1,6 @@
+import type { Difficulty } from '@/shared/kernel/difficulty'
 import type { IsoDate } from '@/shared/kernel/iso-date'
 
-import type { Difficulty } from './difficulty'
 import type { WorkStatus } from './status'
 
 export interface Task {

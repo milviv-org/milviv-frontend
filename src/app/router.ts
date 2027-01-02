@@ -8,6 +8,7 @@ import {
 
 import { loadLoginPage, loadRegisterPage, type Session } from '@/contexts/identity'
 
+import { loadCalendarPage } from '@/contexts/planning'
 import { loadQuestionsPage } from '@/contexts/reflection'
 import { loadHiddenRewardsPage, loadRewardsPage } from '@/contexts/rewards'
 import {
@@ -35,6 +36,8 @@ declare module 'vue-router' {
     section?: string
     /** Страница одного объекта: имя маршрута списка, куда ведёт «Назад». */
     parent?: string
+    /** Меняется только адрес, а страница та же: прокрутку не трогаем. */
+    keepScroll?: boolean
   }
 }
 
@@ -46,6 +49,7 @@ const SECTION_PAGES: Readonly<Record<string, RouteComponent | undefined>> = {
   tasks: loadTasksPage,
   projects: loadProjectsPage,
   goals: loadGoalsPage,
+  calendar: loadCalendarPage,
   rewards: loadRewardsPage,
   settings: SettingsPage,
 }
@@ -67,7 +71,7 @@ const routes: RouteRecordRaw[] = [
     path,
     name,
     component: SECTION_PAGES[name] ?? SectionStub,
-    meta: { title, section: name },
+    meta: { title, section: name, keepScroll: name === 'calendar' },
   })),
   {
     path: '/tasks/:id',
@@ -114,8 +118,10 @@ export function createAppRouter(session: Pick<Session, 'restore'>, history: Rout
   const router = createRouter({
     history,
     routes,
-    scrollBehavior: ({ hash }, _from, savedPosition) =>
-      savedPosition ?? (hash ? { el: hash, top: HASH_OFFSET } : { top: 0 }),
+    scrollBehavior({ hash, meta, name }, from, savedPosition) {
+      if (meta.keepScroll && name === from.name) return false
+      return savedPosition ?? (hash ? { el: hash, top: HASH_OFFSET } : { top: 0 })
+    },
   })
 
   router.beforeEach(async (to) => {

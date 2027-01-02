@@ -3,12 +3,11 @@ import { useMediaQuery } from '@vueuse/core'
 import { computed } from 'vue'
 
 import { formatDate, formatMoment } from '@/shared/text/dates'
-import { AppBadge } from '@/shared/ui'
+import { AppBadge, AppDifficultyBadge } from '@/shared/ui'
 
 import type { GoalRef } from '../../domain/parents'
 import { countedTasks, type Progress } from '../../domain/progress'
 import type { Project } from '../../domain/project'
-import DifficultyBadge from '../DifficultyBadge.vue'
 import EarnedPoints from '../EarnedPoints.vue'
 import { activeTasks, cancelledTasks, completedTasks, overdueTasks } from '../progress-text'
 import WorkProgress from '../WorkProgress.vue'
@@ -47,7 +46,7 @@ const hasTasks = computed(() => countedTasks(progress) > 0)
       </dd>
       <template v-if="project.difficulty">
         <dt>Сложность</dt>
-        <dd><DifficultyBadge :difficulty="project.difficulty" /></dd>
+        <dd><AppDifficultyBadge :difficulty="project.difficulty" /></dd>
       </template>
       <dt>Срок</dt>
       <dd>{{ project.deadline ? formatDate(project.deadline) : 'Без срока' }}</dd>

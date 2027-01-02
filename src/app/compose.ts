@@ -3,6 +3,12 @@ import { createWebHistory } from 'vue-router'
 
 import { createIdentity, provideSession, type IdentityEvents } from '@/contexts/identity'
 import {
+  createPlanning,
+  providePlanning,
+  TaskPlans,
+  type PlanningEvents,
+} from '@/contexts/planning'
+import {
   createReflection,
   provideReflection,
   ReflectionOffer,
@@ -20,6 +26,17 @@ import { createAppRouter } from './router'
 
 const API = '/api'
 
+/** После чего меняется календарь: в нём сроки и выполненные задачи. */
+const CALENDAR_EVENTS = [
+  'taskCreated',
+  'taskUpdated',
+  'taskCompleted',
+  'taskRemoved',
+  'projectCreated',
+  'projectUpdated',
+  'projectRemoved',
+] as const
+
 /** Единственное место, где модули узнают друг о друге. */
 export function compose(app: App): void {
   const http = createHttpClient({
@@ -29,13 +46,23 @@ export function compose(app: App): void {
   })
   const identityEvents = createEventBus<IdentityEvents>()
   const workEvents = createEventBus<WorkEvents>()
+  const planningEvents = createEventBus<PlanningEvents>()
 
   const session = createIdentity(http, identityEvents)
   const rewards = createRewards(http)
   const work = createWork({
     http,
     events: workEvents,
-    panels: { afterCompletion: ReflectionOffer, onTaskPage: TaskReflection },
+    panels: {
+      afterCompletion: ReflectionOffer,
+      plansSection: TaskPlans,
+      reflectionSection: TaskReflection,
+    },
+  })
+  const planning = createPlanning({
+    http,
+    events: planningEvents,
+    completeTask: async (id) => work.commands.tasks.complete(await work.tasks.get(id)),
   })
   const router = createAppRouter(session, createWebHistory())
 
@@ -48,10 +75,14 @@ export function compose(app: App): void {
   })
 
   workEvents.subscribe('taskCompleted', () => void rewards.balance.refresh())
+  for (const name of CALENDAR_EVENTS) {
+    workEvents.subscribe(name, () => planningEvents.publish('workChanged', null))
+  }
 
   provideSession(app, session)
   provideRewards(app, rewards)
   provideWork(app, work)
+  providePlanning(app, planning)
   provideReflection(app, createReflection(http))
   app.use(router)
 }

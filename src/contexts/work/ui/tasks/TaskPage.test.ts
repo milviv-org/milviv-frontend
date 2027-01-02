@@ -22,6 +22,9 @@ const task = createTask({ id: 't1' })
 
 beforeEach(() => vi.resetAllMocks())
 
+const texts = (page: { findAll(selector: string): { text(): string }[] }) =>
+  page.findAll('.panel').map((item) => item.text())
+
 const panel = (name: string) => ({
   props: ['taskId', 'status'],
   template: `<p class="panel">${name} {{ taskId }} {{ status }}</p>`,
@@ -42,7 +45,11 @@ async function open(component: object, props: object) {
     parents: { projects: () => Promise.resolve([]), goals: () => Promise.resolve([]) },
     events,
     editors: createEditors(),
-    panels: { afterCompletion: panel('Вопросы'), onTaskPage: panel('Рефлексия') },
+    panels: {
+      afterCompletion: panel('Вопросы'),
+      plansSection: panel('Планы'),
+      reflectionSection: panel('Рефлексия'),
+    },
   } as unknown as Work
   await router.push('/tasks/t1')
   const page = mount(
@@ -60,13 +67,13 @@ async function open(component: object, props: object) {
 it('после выполнения страница обновляется сама, без нового запроса', async () => {
   get.mockResolvedValue(task)
   const { events, page } = await open(TaskPage, { id: 't1' })
-  expect(page.find('.panel').text()).toBe('Рефлексия t1 ACTIVE')
+  expect(texts(page)).toEqual(['Планы t1 ACTIVE', 'Рефлексия t1 ACTIVE'])
 
   const done = { ...task, status: 'COMPLETED', completedAt: '2027-01-01T10:00:00Z' } as const
   events.publish('taskCompleted', { task: { ...done, id: 't2' }, pointsAwarded: 8 })
   events.publish('taskCompleted', { task: done, pointsAwarded: 8 })
   await flushPromises()
-  expect(page.find('.panel').text()).toBe('Рефлексия t1 COMPLETED')
+  expect(texts(page)).toEqual(['Рефлексия t1 COMPLETED', 'Планы t1 COMPLETED'])
   expect(get).toHaveBeenCalledOnce()
 })
 

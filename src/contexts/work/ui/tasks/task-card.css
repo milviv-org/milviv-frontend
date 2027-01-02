@@ -88,7 +88,7 @@
 }
 
 /* Поощрение: отметка и баллы подпрыгивают, карточка вспыхивает цветом уровня. */
-.mv-task[data-rewarded] :is(.mv-task-check, .mv-task__points) {
+.mv-task[data-rewarded] :is(.mv-done-check, .mv-task__points) {
   animation: mv-task-pop var(--duration-slow) var(--ease-spring);
 }
 

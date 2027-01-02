@@ -2,13 +2,12 @@
 import { computed } from 'vue'
 import IconTarget from '~icons/lucide/target'
 
-import { AppBadge } from '@/shared/ui'
+import { AppBadge, AppDifficultyBadge } from '@/shared/ui'
 
 import type { GoalRef } from '../../domain/parents'
 import { countedTasks, type Progress } from '../../domain/progress'
 import type { Project } from '../../domain/project'
 import { isOpen } from '../../domain/status'
-import DifficultyBadge from '../DifficultyBadge.vue'
 import WorkProgress from '../WorkProgress.vue'
 import { PROJECT_STATUS } from './project-status'
 import ProjectCounts from './ProjectCounts.vue'
@@ -38,7 +37,7 @@ const hasTasks = computed(() => countedTasks(progress) > 0)
       <h3 class="mv-work-card__title">{{ project.title }}</h3>
       <div class="mv-project-card__meta">
         <ProjectDue :project />
-        <DifficultyBadge v-if="project.difficulty" :difficulty="project.difficulty" />
+        <AppDifficultyBadge v-if="project.difficulty" :difficulty="project.difficulty" />
         <AppBadge v-if="!hasTasks">Нет задач</AppBadge>
       </div>
       <template v-if="hasTasks">

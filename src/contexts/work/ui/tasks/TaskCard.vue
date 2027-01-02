@@ -8,12 +8,11 @@ import IconPencil from '~icons/lucide/pencil'
 import IconTarget from '~icons/lucide/target'
 import IconTrash from '~icons/lucide/trash-2'
 
-import { AppIconButton, AppMenu, AppMenuItem } from '@/shared/ui'
+import { AppDifficultyBadge, AppIconButton, AppMenu, AppMenuItem } from '@/shared/ui'
 
 import type { GoalRef, ProjectRef } from '../../domain/parents'
 import { isOpen } from '../../domain/status'
 import type { Task } from '../../domain/task'
-import DifficultyBadge from '../DifficultyBadge.vue'
 import { taskWhen } from './task-when'
 import TaskCheck from './TaskCheck.vue'
 
@@ -51,7 +50,7 @@ watch(
         {{ task.title }}
       </RouterLink>
       <div class="mv-task__meta">
-        <DifficultyBadge :difficulty="task.difficulty" />
+        <AppDifficultyBadge :difficulty="task.difficulty" />
         <span class="mv-task__item" :data-due="when.due">
           <IconCalendar v-if="when.due" />{{ when.text }}
         </span>

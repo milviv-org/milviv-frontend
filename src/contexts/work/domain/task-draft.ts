@@ -1,10 +1,11 @@
 import * as v from 'valibot'
 
 import { validOrThrow } from '@/shared/kernel/app-error'
+import type { Difficulty } from '@/shared/kernel/difficulty'
 import type { IsoDate } from '@/shared/kernel/iso-date'
 import { formatDate, formatDayMonth } from '@/shared/text/dates'
 
-import { defaultPoints, type Difficulty } from './difficulty'
+import { defaultPoints } from './difficulty'
 import type { ProjectRef } from './parents'
 import type { Task } from './task'
 import { textFields } from './text-fields'
