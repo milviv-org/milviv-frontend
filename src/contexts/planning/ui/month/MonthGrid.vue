@@ -4,7 +4,9 @@ import { computed } from 'vue'
 import type { IsoDate } from '@/shared/kernel/iso-date'
 
 import type { CalendarDay } from '../../domain/calendar'
-import { daysOf, fullWeeks } from '../../domain/period'
+import { daysOf } from '@/shared/kernel/period'
+
+import { fullWeeks } from '../../domain/period'
 import { WEEKDAY_OPTIONS } from '../plan-text'
 import MonthDay from './MonthDay.vue'
 

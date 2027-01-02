@@ -1,8 +1,8 @@
 import type { Difficulty } from '@/shared/kernel/difficulty'
 import type { IsoDate } from '@/shared/kernel/iso-date'
+import type { Period } from '@/shared/kernel/period'
 
 import type { CalendarDay } from '../domain/calendar'
-import type { Period } from '../domain/period'
 import type { Plan } from '../domain/plan'
 import type { PlanFields } from '../domain/plan-draft'
 

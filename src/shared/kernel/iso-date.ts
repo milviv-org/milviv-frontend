@@ -16,3 +16,10 @@ export function addDays(date: IsoDate, days: number): IsoDate {
 export function daysBetween(from: IsoDate, to: IsoDate): number {
   return Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS)
 }
+
+/** Дата из адреса: его могли исправить вручную. `null` — такой даты нет. */
+export function parseIsoDate(value: unknown): IsoDate | null {
+  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return null
+  const time = Date.parse(value)
+  return !Number.isNaN(time) && todayUtc(new Date(time)) === value ? value : null
+}

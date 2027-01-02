@@ -1,4 +1,4 @@
-import type { IsoDate } from '@/shared/kernel/iso-date'
+import type { IsoDate } from './iso-date'
 
 /** Неделя начинается с понедельника. */
 export const WEEKDAYS = [

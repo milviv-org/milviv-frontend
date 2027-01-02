@@ -11,6 +11,7 @@ import { loadLoginPage, loadRegisterPage, type Session } from '@/contexts/identi
 import { loadCalendarPage } from '@/contexts/planning'
 import { loadQuestionsPage } from '@/contexts/reflection'
 import { loadHiddenRewardsPage, loadRewardsPage } from '@/contexts/rewards'
+import { loadStatisticsPage } from '@/contexts/statistics'
 import {
   loadGoalPage,
   loadGoalsPage,
@@ -52,6 +53,7 @@ const SECTION_PAGES: Readonly<Record<string, RouteComponent | undefined>> = {
   goals: loadGoalsPage,
   calendar: loadCalendarPage,
   rewards: loadRewardsPage,
+  statistics: loadStatisticsPage,
   settings: SettingsPage,
 }
 

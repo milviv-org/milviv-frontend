@@ -1,35 +1,17 @@
-import { addDays, daysBetween, type IsoDate } from '@/shared/kernel/iso-date'
-
-import { weekdayIndex } from './weekday'
+import { addDays, type IsoDate } from '@/shared/kernel/iso-date'
+import { isWithin, monthOf, weekOf, type Period } from '@/shared/kernel/period'
 
 export type CalendarView = 'month' | 'week'
 
-/** Дни с `from` по `to` включительно. */
-export interface Period {
-  readonly from: IsoDate
-  readonly to: IsoDate
-}
-
 /** Месяц или неделя, куда входит дата. */
-export function periodOf(view: CalendarView, date: IsoDate): Period {
-  if (view === 'week') {
-    const from = addDays(date, -weekdayIndex(date))
-    return { from, to: addDays(from, 6) }
-  }
-  const from = monthStart(date)
-  return { from, to: addDays(nextMonth(from), -1) }
-}
-
-export const isWithin = ({ from, to }: Period, date: IsoDate) => from <= date && date <= to
-
-export function daysOf({ from, to }: Period): IsoDate[] {
-  return Array.from({ length: daysBetween(from, to) + 1 }, (_, index) => addDays(from, index))
-}
+export const periodOf = (view: CalendarView, date: IsoDate): Period =>
+  view === 'week' ? weekOf(date) : monthOf(date)
 
 /** Тот же месяц, дополненный до целых недель. */
-export function fullWeeks({ from, to }: Period): Period {
-  return { from: periodOf('week', from).from, to: periodOf('week', to).to }
-}
+export const fullWeeks = ({ from, to }: Period): Period => ({
+  from: weekOf(from).from,
+  to: weekOf(to).to,
+})
 
 /** Следующий или предыдущий месяц либо неделя. */
 export function neighbour(view: CalendarView, date: IsoDate, step: 1 | -1): Period {
@@ -40,7 +22,3 @@ export function neighbour(view: CalendarView, date: IsoDate, step: 1 | -1): Peri
 /** День, с которого начать просмотр периода: сегодняшний, если он там есть, иначе первый. */
 export const startDay = (period: Period, today: IsoDate): IsoDate =>
   isWithin(period, today) ? today : period.from
-
-const monthStart = (date: IsoDate): IsoDate => `${date.slice(0, 7)}-01`
-/** 31 день после первого числа — всегда следующий месяц. */
-const nextMonth = (from: IsoDate): IsoDate => monthStart(addDays(from, 31))

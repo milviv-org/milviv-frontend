@@ -1,9 +1,9 @@
 import { computed } from 'vue'
 
 import type { IsoDate } from '@/shared/kernel/iso-date'
+import { daysOf, type Period } from '@/shared/kernel/period'
 
 import { emptyDay } from '../domain/calendar'
-import { daysOf, type Period } from '../domain/period'
 import { usePlanning } from './planning-injection'
 import { usePlanningLoad } from './use-planning-load'
 

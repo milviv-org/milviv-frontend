@@ -1,4 +1,5 @@
 import { daysBetween, todayUtc, type IsoDate } from '../kernel/iso-date'
+import type { Period } from '../kernel/period'
 import { toLocalTime } from '../kernel/local-time'
 import { countOf } from './number'
 
@@ -10,6 +11,8 @@ const long = formatter({ weekday: 'short', day: 'numeric', month: 'long' })
 const weekday = formatter({ weekday: 'long' })
 const dayMonth = formatter({ day: 'numeric', month: 'long' })
 const short = formatter({ day: 'numeric', month: 'short' })
+const dayMonthYear = formatter({ day: 'numeric', month: 'long', year: 'numeric' })
+const month = formatter({ month: 'long', year: 'numeric' })
 
 /** «чт, 22 октября», для другого года — «пт, 22 октября 2027» */
 export function formatDate(date: IsoDate, today = todayUtc()): string {
@@ -19,6 +22,24 @@ export function formatDate(date: IsoDate, today = todayUtc()): string {
 /** «22 октября» */
 export function formatDayMonth(date: IsoDate, today = todayUtc()): string {
   return dayMonth.format(Date.parse(date)) + otherYear(date, today)
+}
+
+/** «22 окт» — для тесных мест */
+export const formatShort = (date: IsoDate): string =>
+  short.format(Date.parse(date)).replace('.', '')
+
+/** «Октябрь 2026» */
+export function formatMonth(date: IsoDate): string {
+  const name = month.format(Date.parse(date)).replace(/\sг\./, '')
+  return name.charAt(0).toUpperCase() + name.slice(1)
+}
+
+/** «19–25 октября», если год не текущий — «28 декабря 2026 – 3 января 2027» */
+export function formatPeriod({ from, to }: Period, today = todayUtc()): string {
+  const isThisYear = [from, to].every((date) => otherYear(date, today) === '')
+  return (isThisYear ? dayMonth : dayMonthYear)
+    .formatRange(Date.parse(from), Date.parse(to))
+    .replaceAll(/\sг\./g, '')
 }
 
 /** Заголовок дня в ленте: «Сегодня, 22 октября», «Вчера, 21 октября», «Вторник, 20 октября» */
@@ -38,7 +59,7 @@ export function formatDeadline(deadline: IsoDate, today = todayUtc()): string {
 
 /** «до 31 окт», даже если дата прошла */
 export function formatUntil(date: IsoDate, today = todayUtc()): string {
-  return `до ${short.format(Date.parse(date)).replace('.', '')}${otherYear(date, today)}`
+  return `до ${formatShort(date)}${otherYear(date, today)}`
 }
 
 /** Момент в прошлом: «сегодня, 09:10» или «пн, 19 октября» */

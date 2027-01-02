@@ -1,7 +1,7 @@
 import type { IsoDate } from '@/shared/kernel/iso-date'
 
 import type { ClockTime } from './clock'
-import type { Weekday } from './weekday'
+import type { Weekday } from '@/shared/kernel/weekday'
 
 /** Либо одна дата, либо дни недели. */
 export type PlanSchedule =

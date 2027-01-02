@@ -26,9 +26,11 @@
   "dependencies": {
     "@internationalized/date": "3.12.4",
     "@vueuse/core": "^14.4.0",
+    "chart.js": "^4.6.4",
     "reka-ui": "^2.13.2",
     "valibot": "^1.6.0",
     "vue": "^3.5.48",
+    "vue-chartjs": "^5.3.7",
     "vue-router": "^5.7.7"
   },
   "devDependencies": {

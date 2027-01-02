@@ -1,20 +1,10 @@
 import type { IsoDate } from '@/shared/kernel/iso-date'
 import { formatDate, formatDayMonth } from '@/shared/text/dates'
+import { WEEKDAY_NAMES } from '@/shared/text/weekday-names'
 
 import { minutesOf } from '../domain/clock'
 import type { Plan } from '../domain/plan'
-import { WEEKDAYS, type Weekday } from '../domain/weekday'
-
-const WEEKDAY_NAMES: Readonly<Record<Weekday, { readonly short: string; readonly full: string }>> =
-  {
-    MONDAY: { short: 'Пн', full: 'понедельник' },
-    TUESDAY: { short: 'Вт', full: 'вторник' },
-    WEDNESDAY: { short: 'Ср', full: 'среда' },
-    THURSDAY: { short: 'Чт', full: 'четверг' },
-    FRIDAY: { short: 'Пт', full: 'пятница' },
-    SATURDAY: { short: 'Сб', full: 'суббота' },
-    SUNDAY: { short: 'Вс', full: 'воскресенье' },
-  }
+import { WEEKDAYS, type Weekday } from '@/shared/kernel/weekday'
 
 export const WEEKDAY_OPTIONS = WEEKDAYS.map((value) => ({
   value,

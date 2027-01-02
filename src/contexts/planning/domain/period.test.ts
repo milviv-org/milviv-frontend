@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest'
 
-import { daysOf, fullWeeks, neighbour, periodOf, startDay } from './period'
+import { daysOf } from '@/shared/kernel/period'
+
+import { fullWeeks, neighbour, periodOf, startDay } from './period'
 
 it('неделя идёт с понедельника по воскресенье', () => {
   const week = { from: '2026-12-28', to: '2027-01-03' }

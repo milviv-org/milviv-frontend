@@ -2,7 +2,7 @@ import type { IsoDate } from '@/shared/kernel/iso-date'
 
 import type { Plan } from '../domain/plan'
 import type { PlanFields } from '../domain/plan-draft'
-import type { Weekday } from '../domain/weekday'
+import type { Weekday } from '@/shared/kernel/weekday'
 
 export interface PlanDto {
   id: string
