@@ -1,6 +1,14 @@
-import { createRouter, type RouteRecordRaw, type Router, type RouterHistory } from 'vue-router'
+import {
+  createRouter,
+  type RouteComponent,
+  type RouteRecordRaw,
+  type Router,
+  type RouterHistory,
+} from 'vue-router'
 
 import { loadLoginPage, loadRegisterPage, type Session } from '@/contexts/identity'
+
+import { loadTasksPage } from '@/contexts/work'
 
 import NotFoundPage from './pages/NotFoundPage.vue'
 import SectionStub from './pages/SectionStub.vue'
@@ -18,6 +26,11 @@ declare module 'vue-router' {
   }
 }
 
+/** Готовые разделы. У остальных пока заглушка. */
+const SECTION_PAGES: Readonly<Record<string, RouteComponent | undefined>> = {
+  tasks: loadTasksPage,
+}
+
 const routes: RouteRecordRaw[] = [
   {
     path: '/login',
@@ -31,11 +44,10 @@ const routes: RouteRecordRaw[] = [
     component: loadRegisterPage,
     meta: { title: 'Регистрация', guest: true },
   },
-  // Готовый раздел заменяет заглушку своей страницей.
   ...ALL_SECTIONS.map(({ name, path, title }) => ({
     path,
     name,
-    component: SectionStub,
+    component: SECTION_PAGES[name] ?? SectionStub,
     meta: { title, section: name },
   })),
   {

@@ -3,6 +3,7 @@ import { createWebHistory } from 'vue-router'
 
 import { createIdentity, provideSession, type IdentityEvents } from '@/contexts/identity'
 import { createRewards, providePointsBalance } from '@/contexts/rewards'
+import { createWork, provideWork, type WorkEvents } from '@/contexts/work'
 import { createBrowserRefreshEnvironment } from '@/shared/http/browser-refresh-environment'
 import { createHttpClient } from '@/shared/http/http-client'
 import { createSessionRefresher } from '@/shared/http/session-refresher'
@@ -21,9 +22,11 @@ export function compose(app: App): void {
     onSessionExpired: () => session.end('expired'),
   })
   const identityEvents = createEventBus<IdentityEvents>()
+  const workEvents = createEventBus<WorkEvents>()
 
   const session = createIdentity(http, identityEvents)
   const balance = createRewards(http)
+  const work = createWork(http, workEvents)
   const router = createAppRouter(session, createWebHistory())
 
   reactToSession({
@@ -34,7 +37,10 @@ export function compose(app: App): void {
     tabs: new BroadcastChannel('milviv:session'),
   })
 
+  workEvents.subscribe('taskCompleted', () => void balance.refresh())
+
   provideSession(app, session)
   providePointsBalance(app, balance)
+  provideWork(app, work)
   app.use(router)
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { usePreferredReducedMotion, useTransition } from '@vueuse/core'
+import { computed, ref, watch } from 'vue'
 import IconGem from '~icons/lucide/gem'
 
 import { countOf, formatNumber } from '@/shared/text/number'
@@ -8,18 +9,37 @@ import { usePointsBalance } from './points-injection'
 
 const { points } = usePointsBalance()
 
+const isGrowing = ref(false)
+watch(
+  () => points.value,
+  (next, previous) => {
+    isGrowing.value = next !== null && previous !== null && next > previous
+  },
+)
+
+/** Число досчитывает только при пополнении. Первая загрузка и списание видны сразу. */
+const motion = usePreferredReducedMotion()
+const animated = useTransition(() => points.value ?? 0, { duration: 600 })
+const isCounting = computed(() => isGrowing.value && motion.value !== 'reduce')
+
 const view = computed(() =>
   points.value === null
     ? { text: '—', label: 'Баланс пока неизвестен' }
     : {
-        text: formatNumber(points.value),
+        text: formatNumber(isCounting.value ? Math.round(animated.value) : points.value),
         label: `Баланс: ${countOf(points.value, ['балл', 'балла', 'баллов'])}`,
       },
 )
 </script>
 
 <template>
-  <span class="mv-points" role="status" :aria-label="view.label">
+  <span
+    class="mv-points"
+    role="status"
+    :data-growing="isGrowing || undefined"
+    :aria-label="view.label"
+    @animationend="isGrowing = false"
+  >
     <IconGem />
     <span class="mv-points__value">{{ view.text }}</span>
   </span>
@@ -43,6 +63,16 @@ const view = computed(() =>
 
 .mv-points .mv-icon {
   color: var(--difficulty-legendary);
+}
+
+.mv-points[data-growing] {
+  animation: mv-points-bump 600ms var(--ease-spring);
+}
+
+@keyframes mv-points-bump {
+  45% {
+    transform: scale(calc(1 + 0.08 * var(--mv-motion)));
+  }
 }
 
 .mv-points__value {

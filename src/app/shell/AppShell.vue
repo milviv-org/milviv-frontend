@@ -5,8 +5,11 @@ import { ref } from 'vue'
 import type { User } from '@/contexts/identity'
 import { usePointsBalance } from '@/contexts/rewards'
 
+import { TaskEditor } from '@/contexts/work'
+
 import AppSidebar from './AppSidebar.vue'
 import AppTabBar from './AppTabBar.vue'
+import CreateTaskButton from './CreateTaskButton.vue'
 import MobileHeader from './MobileHeader.vue'
 import MoreDrawer from './MoreDrawer.vue'
 import OfflineBar from './OfflineBar.vue'
@@ -32,9 +35,11 @@ void usePointsBalance().refresh()
       <main class="mv-shell__main"><slot /></main>
     </div>
     <template v-if="!isDesktop">
+      <CreateTaskButton class="mv-shell__create" />
       <AppTabBar v-model:more-open="isMoreOpen" />
       <MoreDrawer v-model:open="isMoreOpen" :user />
     </template>
+    <TaskEditor />
   </div>
 </template>
 
@@ -62,7 +67,16 @@ void usePointsBalance().refresh()
   flex: 1;
   flex-direction: column;
   padding: var(--space-1) var(--space-4)
-    calc(var(--tabbar-height) + var(--space-6) + env(safe-area-inset-bottom));
+    calc(var(--tabbar-height) + 84px + env(safe-area-inset-bottom));
+}
+
+/* Кнопка висит над содержимым, поэтому снизу у страницы запас под неё. */
+.mv-shell__create {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--tabbar-height) + var(--space-4) + env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  box-shadow: var(--shadow-2);
 }
 
 @media (width >= 1024px) {

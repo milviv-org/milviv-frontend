@@ -9,6 +9,10 @@ const { hint, error } = defineProps<{
   /** Текст ошибки. Занимает место подсказки. */
   error?: string
   optional?: boolean
+  /** Подпись слышит только скринридер: смысл поля понятен по месту, как у фильтра. */
+  hideLabel?: boolean
+  /** Сколько символов введено: «12 / 255». */
+  counter?: string
 }>()
 
 const id = useId()
@@ -25,11 +29,14 @@ const control = computed(() => ({
 
 <template>
   <div class="mv-field">
-    <label class="mv-field__label" :for="id">
-      {{ label }}
-      <span v-if="optional" class="mv-field__optional">— необязательно</span>
-    </label>
-    <slot :control />
+    <div :class="hideLabel ? 'mv-sr-only' : 'mv-field__head'">
+      <label class="mv-field__label" :for="id">
+        {{ label }}
+        <span v-if="optional" class="mv-field__optional">— необязательно</span>
+      </label>
+      <span v-if="counter" class="mv-field__counter" aria-hidden="true">{{ counter }}</span>
+    </div>
+    <div class="mv-control"><slot :control /></div>
     <p v-if="error" :id="messageId" class="mv-field__error">
       <IconCircleAlert />
       <span>{{ error }} <slot name="error-action" /></span>
@@ -46,6 +53,18 @@ const control = computed(() => ({
   min-width: 0;
 }
 
+.mv-field__head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.mv-field__counter {
+  color: var(--color-text-muted);
+  font: var(--font-small);
+  font-variant-numeric: tabular-nums;
+}
+
 .mv-field__label {
   font: var(--font-label);
 }
@@ -53,6 +72,10 @@ const control = computed(() => ({
 .mv-field__optional {
   color: var(--color-text-muted);
   font-weight: 450;
+}
+
+.mv-control {
+  position: relative;
 }
 
 .mv-field__hint {

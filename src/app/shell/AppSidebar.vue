@@ -6,6 +6,7 @@ import { PointsBadge } from '@/contexts/rewards'
 import { AppIconButton } from '@/shared/ui'
 
 import { MAIN_SECTIONS, SETTINGS } from '../sections'
+import CreateTaskButton from './CreateTaskButton.vue'
 import NavItem from './NavItem.vue'
 import { useSignOut } from './use-sign-out'
 import UserName from './UserName.vue'
@@ -22,6 +23,7 @@ const { signOut, isSigningOut } = useSignOut()
       <span class="mv-wordmark">MILVIV</span>
       <PointsBadge />
     </div>
+    <CreateTaskButton class="mv-sidebar__create" block />
     <nav class="mv-sidebar__nav mv-nav" aria-label="Разделы">
       <NavItem v-for="section in MAIN_SECTIONS" :key="section.name" :section />
       <NavItem class="mv-sidebar__settings" :section="SETTINGS" />
@@ -55,6 +57,11 @@ const { signOut, isSigningOut } = useSignOut()
   justify-content: space-between;
   gap: var(--space-2);
   padding: 0 var(--space-2) var(--space-5);
+}
+
+.mv-sidebar__create {
+  flex: none;
+  margin-bottom: var(--space-4);
 }
 
 .mv-sidebar__nav {

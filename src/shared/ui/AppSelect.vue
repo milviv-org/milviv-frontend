@@ -13,6 +13,7 @@ import {
 import IconCheck from '~icons/lucide/check'
 import IconChevronDown from '~icons/lucide/chevron-down'
 
+import AppClearButton from './AppClearButton.vue'
 import AppField from './AppField.vue'
 import { findValue, type ChoiceOption } from './choice-option'
 
@@ -22,8 +23,9 @@ const { options } = defineProps<{
   placeholder?: string
   hint?: string
   error?: string
+  /** Выбранное можно очистить крестиком. */
   optional?: boolean
-  disabled?: boolean
+  hideLabel?: boolean
 }>()
 
 const model = defineModel<Value | null>({ required: true })
@@ -34,9 +36,13 @@ function onSelect(value: unknown) {
 </script>
 
 <template>
-  <AppField v-slot="{ control }" :label :hint :error :optional>
-    <SelectRoot :model-value="model" :disabled @update:model-value="onSelect">
-      <SelectTrigger class="mv-input mv-select" v-bind="control">
+  <AppField v-slot="{ control }" :label :hint :error :hide-label :optional="optional && !hideLabel">
+    <SelectRoot :model-value="model" @update:model-value="onSelect">
+      <SelectTrigger
+        class="mv-input mv-select"
+        :data-clearable="(optional && model !== null) || undefined"
+        v-bind="control"
+      >
         <SelectValue class="mv-select__value" :placeholder />
         <IconChevronDown />
       </SelectTrigger>
@@ -62,6 +68,7 @@ function onSelect(value: unknown) {
         </SelectContent>
       </SelectPortal>
     </SelectRoot>
+    <AppClearButton v-if="optional && model !== null" :label @click="model = null" />
   </AppField>
 </template>
 
@@ -80,6 +87,18 @@ function onSelect(value: unknown) {
 .mv-select[data-placeholder],
 .mv-select .mv-icon {
   color: var(--color-text-muted);
+}
+
+.mv-select[data-clearable] {
+  padding-right: 10px;
+}
+
+.mv-select[data-clearable] .mv-select__value {
+  padding-right: 28px;
+}
+
+.mv-select + .mv-control__clear {
+  right: 32px;
 }
 
 .mv-select__value {

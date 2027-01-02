@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { useTemplateRef } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 
 import AppField from './AppField.vue'
 
 /** `type`, `placeholder`, `disabled`, `autocomplete` и другие атрибуты уходят на сам `<input>`. */
 defineOptions({ inheritAttrs: false })
 
-defineProps<{
+const { maxLength } = defineProps<{
   label: string
   hint?: string
   error?: string
   optional?: boolean
+  /** Не даёт ввести больше и показывает счётчик. */
+  maxLength?: number
 }>()
 
 const model = defineModel<string>({ required: true })
@@ -18,14 +20,22 @@ const model = defineModel<string>({ required: true })
 /** Ссылка после текста ошибки: «Этот email уже зарегистрирован. Войти». */
 defineSlots<{ 'error-action'?(): unknown }>()
 
+const counter = computed(() => maxLength && `${model.value.length} / ${maxLength}`)
+
 const input = useTemplateRef('input')
 defineExpose({ focus: () => input.value?.focus() })
 </script>
 
 <template>
-  <AppField :label :hint :error :optional>
+  <AppField :label :hint :error :optional :counter="counter || undefined">
     <template #default="{ control }">
-      <input ref="input" v-model="model" class="mv-input" v-bind="{ ...$attrs, ...control }" />
+      <input
+        ref="input"
+        v-model="model"
+        class="mv-input"
+        :maxlength="maxLength"
+        v-bind="{ ...$attrs, ...control }"
+      />
     </template>
     <template #error-action><slot name="error-action" /></template>
   </AppField>
