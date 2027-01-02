@@ -64,6 +64,21 @@
   font-weight: 600;
 }
 
+.mv-task__action {
+  margin-left: auto;
+}
+
+/* У закрытой задачи кнопка не нужна, но место за ней остаётся: карточка не меняет высоту. */
+.mv-task:not([data-status='ACTIVE']) .mv-task__action {
+  visibility: hidden;
+}
+
+@media (width < 768px) {
+  .mv-task__action {
+    width: 100%;
+  }
+}
+
 .mv-task__side {
   display: flex;
   align-items: center;
@@ -72,8 +87,10 @@
 }
 
 .mv-task__points {
+  min-width: 2ch;
   color: var(--mv-level);
   font-weight: 700;
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 

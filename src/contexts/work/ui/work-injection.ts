@@ -9,6 +9,7 @@ import type {
   ProgressCatalog,
   ProjectRepository,
   TaskRepository,
+  TodayReader,
 } from '../application/ports'
 import type { ProjectCommands } from '../application/project-commands'
 import type { TaskCommands } from '../application/task-commands'
@@ -27,6 +28,7 @@ export interface Work {
   }
   readonly progress: ProgressCatalog
   readonly parents: ParentCatalog
+  readonly today: TodayReader
   readonly events: Pick<EventBus<WorkEvents>, 'subscribe'>
   readonly editors: Editors
   readonly panels: TaskPanels
