@@ -4,12 +4,12 @@ import IconPencil from '~icons/lucide/pencil'
 import IconTrash from '~icons/lucide/trash-2'
 
 import { isAppError } from '@/shared/kernel/app-error'
-import { AppActions, AppLoadError, AppPage, type PageAction } from '@/shared/ui'
+import { AppActions, AppLoadError, AppPage, type PageAction, useItemActions } from '@/shared/ui'
 
 import ActionConfirm from '../ActionConfirm.vue'
 import CardGridSkeleton from '../CardGridSkeleton.vue'
 import MissingItem from '../MissingItem.vue'
-import { useItemActions } from '../use-item-actions'
+import type { Question } from '../question'
 import { useLeaveWhenRemoved } from '../use-leave-when-removed'
 import { useParents } from '../use-parents'
 import { useWork } from '../work-injection'
@@ -28,7 +28,7 @@ const parents = useParents()
 const { data, error, reload } = useGoal(() => id)
 useLeaveWhenRemoved('goalRemoved', ({ goalId }) => goalId === id, 'goals')
 
-const itemActions = useItemActions()
+const itemActions = useItemActions<Question>()
 
 const actions = computed<PageAction[]>(() => {
   const goal = data.value?.goal

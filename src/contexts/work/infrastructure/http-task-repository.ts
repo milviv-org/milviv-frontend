@@ -2,7 +2,7 @@ import { AppError, isAppError } from '@/shared/kernel/app-error'
 import type { HttpClient } from '@/shared/http/http-client'
 
 import type { TaskRepository } from '../application/ports'
-import { readPage } from './read-pages'
+import { readPage } from '@/shared/http/read-pages'
 import { toTask, toTaskBody, type TaskDto } from './task-dto'
 
 export const PAGE_SIZE = 20

@@ -8,7 +8,7 @@ import {
   ReflectionOffer,
   TaskReflection,
 } from '@/contexts/reflection'
-import { createRewards, providePointsBalance } from '@/contexts/rewards'
+import { createRewards, provideRewards } from '@/contexts/rewards'
 import { createWork, provideWork, type WorkEvents } from '@/contexts/work'
 import { createBrowserRefreshEnvironment } from '@/shared/http/browser-refresh-environment'
 import { createHttpClient } from '@/shared/http/http-client'
@@ -31,7 +31,7 @@ export function compose(app: App): void {
   const workEvents = createEventBus<WorkEvents>()
 
   const session = createIdentity(http, identityEvents)
-  const balance = createRewards(http)
+  const rewards = createRewards(http)
   const work = createWork({
     http,
     events: workEvents,
@@ -42,15 +42,15 @@ export function compose(app: App): void {
   reactToSession({
     events: identityEvents,
     session,
-    balance,
+    rewards,
     router,
     tabs: new BroadcastChannel('milviv:session'),
   })
 
-  workEvents.subscribe('taskCompleted', () => void balance.refresh())
+  workEvents.subscribe('taskCompleted', () => void rewards.balance.refresh())
 
   provideSession(app, session)
-  providePointsBalance(app, balance)
+  provideRewards(app, rewards)
   provideWork(app, work)
   provideReflection(app, createReflection(http))
   app.use(router)

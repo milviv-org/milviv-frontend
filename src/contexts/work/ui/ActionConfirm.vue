@@ -4,12 +4,12 @@ import IconBan from '~icons/lucide/ban'
 import IconCheck from '~icons/lucide/circle-check'
 import IconTrash from '~icons/lucide/trash-2'
 
-import { AppConfirm } from '@/shared/ui'
+import { AppConfirm, type ItemActions } from '@/shared/ui'
 
-import type { ItemActions, Question } from './use-item-actions'
+import type { Question } from './question'
 
 /** Вопрос, который задали через `useItemActions().ask`. */
-const props = defineProps<{ actions: ItemActions }>()
+const props = defineProps<{ actions: ItemActions<Question> }>()
 
 // Действия создаются один раз вместе с родителем и не подменяются.
 

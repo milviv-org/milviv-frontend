@@ -2,7 +2,7 @@ import type { HttpClient } from '@/shared/http/http-client'
 
 import type { ParentCatalog } from '../application/ports'
 import type { GoalRef, ProjectRef } from '../domain/parents'
-import { readAll } from './read-pages'
+import { readAll } from '@/shared/http/read-pages'
 
 export function createHttpParentCatalog(http: HttpClient): ParentCatalog {
   return {

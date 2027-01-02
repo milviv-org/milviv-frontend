@@ -1,5 +1,5 @@
 import type { Task } from '../../domain/task'
-import type { Question } from '../use-item-actions'
+import type { Question } from '../question'
 
 export function cancelQuestion({ title }: Task): Question {
   return {

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { formatDate, formatDeadline, formatMoment } from './dates'
+import { formatDate, formatDayHeading, formatDeadline, formatMoment } from './dates'
 
 const TODAY = '2026-10-22'
 
@@ -13,6 +13,15 @@ it.each([
   ['2026-10-20', 'просрочено на 2 дня'],
 ])('срок %s — «%s»', (deadline, text) => {
   expect(formatDeadline(deadline, TODAY)).toBe(text)
+})
+
+it.each([
+  ['2026-10-22', 'Сегодня, 22 октября'],
+  ['2026-10-21', 'Вчера, 21 октября'],
+  ['2026-10-20', 'Вторник, 20 октября'],
+  ['2025-12-31', 'Среда, 31 декабря 2025'],
+])('день %s в ленте — «%s»', (date, text) => {
+  expect(formatDayHeading(date, TODAY)).toBe(text)
 })
 
 it('год пишет, только если он другой', () => {

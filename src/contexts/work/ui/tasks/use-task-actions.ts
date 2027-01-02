@@ -1,12 +1,14 @@
+import { useItemActions } from '@/shared/ui'
+
 import type { Task } from '../../domain/task'
-import { useItemActions } from '../use-item-actions'
+import type { Question } from '../question'
 import { useWork } from '../work-injection'
 import { cancelQuestion, removeQuestion } from './task-questions'
 
 /** Что можно сделать с задачей из списка и с её страницы. Вопросы показывает ActionConfirm. */
 export function useTaskActions() {
   const { tasks } = useWork().commands
-  const itemActions = useItemActions()
+  const itemActions = useItemActions<Question>()
   const { run, ask } = itemActions
 
   return {

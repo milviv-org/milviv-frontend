@@ -3,7 +3,7 @@ import type { HttpClient } from '@/shared/http/http-client'
 import type { GoalRepository } from '../application/ports'
 import type { Goal } from '../domain/goal'
 import type { GoalDraft } from '../domain/goal-draft'
-import { readPage } from './read-pages'
+import { readPage } from '@/shared/http/read-pages'
 
 const PAGE_SIZE = 12
 

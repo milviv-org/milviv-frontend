@@ -4,7 +4,7 @@ import type { Project } from '../domain/project'
 import { emptyProjectDraft, projectDraftOf, type ProjectDraft } from '../domain/project-draft'
 import type { Task } from '../domain/task'
 import { draftOf, emptyDraft, type TaskDraft } from '../domain/task-draft'
-import { createEditor, type Editor } from './editor'
+import { createEditor, type Editor } from '@/shared/vue/editor'
 
 export interface Editors {
   readonly tasks: Editor<Task, TaskDraft>

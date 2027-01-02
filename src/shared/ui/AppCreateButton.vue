@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useMediaQuery } from '@vueuse/core'
 
-import { AppButton, AppIconButton } from '@/shared/ui'
+import AppButton from './AppButton.vue'
+import AppIconButton from './AppIconButton.vue'
 
 /** Создание из заголовка страницы. На телефоне — только значок: рядом висит «Создать задачу». */
 defineProps<{ label: string }>()

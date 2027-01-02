@@ -2,12 +2,13 @@
 import { useId } from 'vue'
 import IconRefresh from '~icons/lucide/refresh-cw'
 
-import { errorText } from '@/shared/text/error-text'
-import { AppButton, AppConfirm, AppSheet } from '@/shared/ui'
-
+import { errorText } from '../text/error-text'
+import AppButton from './AppButton.vue'
+import AppConfirm from './AppConfirm.vue'
+import AppSheet from './AppSheet.vue'
 import type { EditorForm } from './use-editor-form'
 
-/** Оболочка форм задачи, проекта и цели: кнопки, общая ошибка, вопрос про устаревшие данные. */
+/** Оболочка формы объекта: кнопки, общая ошибка, вопрос про устаревшие данные. */
 const props = defineProps<{
   title: string
   /** «Сохранить», «Создать задачу» */

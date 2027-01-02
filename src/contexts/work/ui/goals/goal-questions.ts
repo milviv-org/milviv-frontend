@@ -1,5 +1,5 @@
 import type { Goal } from '../../domain/goal'
-import type { Question } from '../use-item-actions'
+import type { Question } from '../question'
 
 export function removeQuestion({ title }: Goal): Question {
   return {

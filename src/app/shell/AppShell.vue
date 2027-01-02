@@ -3,7 +3,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { ref } from 'vue'
 
 import type { User } from '@/contexts/identity'
-import { usePointsBalance } from '@/contexts/rewards'
+import { useRewards } from '@/contexts/rewards'
 
 import { WorkEditors } from '@/contexts/work'
 
@@ -21,7 +21,7 @@ const isDesktop = useMediaQuery('(width >= 1024px)')
 const isMoreOpen = ref(false)
 
 // Каркас появляется один раз — после входа или восстановления сессии.
-void usePointsBalance().refresh()
+void useRewards().balance.refresh()
 </script>
 
 <template>

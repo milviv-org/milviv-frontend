@@ -19,7 +19,7 @@ export interface Editor<Item, Draft> {
   reset(): void
 }
 
-/** Форма каждого вида одна на приложение: её открывают из меню, списков и страниц. */
+/** Какую форму показать и с какими данными. */
 export function createEditor<Item, Draft extends object>(
   empty: Draft,
   draftOf: (item: Item) => Draft,

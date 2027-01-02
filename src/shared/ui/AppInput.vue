@@ -18,7 +18,11 @@ const { maxLength } = defineProps<{
 const model = defineModel<string>({ required: true })
 
 /** Ссылка после текста ошибки: «Этот email уже зарегистрирован. Войти». */
-defineSlots<{ 'error-action'?(): unknown }>()
+defineSlots<{
+  'error-action'?(): unknown
+  /** Маленькая кнопка внутри поля справа. */
+  trail?(): unknown
+}>()
 
 const counter = computed(() => maxLength && `${model.value.length} / ${maxLength}`)
 
@@ -36,7 +40,21 @@ defineExpose({ focus: () => input.value?.focus() })
         :maxlength="maxLength"
         v-bind="{ ...$attrs, ...control }"
       />
+      <span v-if="$slots.trail" class="mv-control__trail"><slot name="trail" /></span>
     </template>
     <template #error-action><slot name="error-action" /></template>
   </AppField>
 </template>
+
+<style>
+.mv-control__trail {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+}
+
+.mv-input:has(+ .mv-control__trail) {
+  padding-right: 44px;
+}
+</style>

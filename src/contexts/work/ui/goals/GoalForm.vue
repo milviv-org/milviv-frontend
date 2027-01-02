@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
 
-import { AppInput, AppTextarea } from '@/shared/ui'
+import { AppEditorSheet, AppInput, AppTextarea, useEditorForm } from '@/shared/ui'
 
 import type { Goal } from '../../domain/goal'
 import type { GoalDraft } from '../../domain/goal-draft'
 import { TITLE_MAX } from '../../domain/text-fields'
-import EditorSheet from '../EditorSheet.vue'
-import { useEditorForm } from '../use-editor-form'
 import { useWork } from '../work-injection'
 
 const { goal, initial } = defineProps<{
@@ -31,7 +29,7 @@ const { errors } = form
 </script>
 
 <template>
-  <EditorSheet
+  <AppEditorSheet
     :form
     :title="goal ? 'Изменить цель' : 'Новая цель'"
     :action="goal ? 'Сохранить' : 'Создать цель'"
@@ -51,5 +49,5 @@ const { errors } = form
       optional
       :error="errors.description"
     />
-  </EditorSheet>
+  </AppEditorSheet>
 </template>

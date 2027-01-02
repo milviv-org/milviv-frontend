@@ -7,7 +7,7 @@ import type { Difficulty } from '../domain/difficulty'
 import type { Project } from '../domain/project'
 import type { ProjectDraft } from '../domain/project-draft'
 import type { WorkStatus } from '../domain/status'
-import { readPage } from './read-pages'
+import { readPage } from '@/shared/http/read-pages'
 
 const PAGE_SIZE = 12
 

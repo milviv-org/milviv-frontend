@@ -1,6 +1,5 @@
-import type { HttpClient } from '@/shared/http/http-client'
-
-import type { Page } from '../application/ports'
+import type { Page } from '../kernel/page'
+import type { HttpClient } from './http-client'
 
 interface ListResponse<Dto> {
   items: Dto[]
