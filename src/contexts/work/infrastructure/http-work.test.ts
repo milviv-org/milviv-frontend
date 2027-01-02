@@ -24,7 +24,7 @@ it('узнаёт о следующей странице по лишней зад
 
   const page = await repository.list({ status: 'ACTIVE', ...parents, text: 'отчёт' }, 3)
 
-  expect(page.tasks).toHaveLength(PAGE_SIZE)
+  expect(page.items).toHaveLength(PAGE_SIZE)
   expect(page.hasNext).toBe(true)
   expect(request).toHaveBeenCalledWith(
     'GET',

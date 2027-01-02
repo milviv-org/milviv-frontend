@@ -1,0 +1,89 @@
+.mv-card-grid {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mv-work-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+a.mv-work-card {
+  text-decoration: none;
+  transition:
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+a.mv-work-card:hover {
+  box-shadow:
+    var(--shadow-1),
+    0 0 0 1px var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+a.mv-work-card:active {
+  transform: scale(calc(1 - 0.01 * var(--mv-motion)));
+}
+
+.mv-work-card__title {
+  font: var(--font-h3);
+  overflow-wrap: anywhere;
+}
+
+.mv-work-card__note {
+  color: var(--color-text-muted);
+  font: var(--font-small);
+}
+
+/* Итоги внизу карточки: слева счётчики, справа баллы. */
+.mv-work-counts {
+  --mv-icon-size: 14px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  color: var(--color-text-muted);
+  font: var(--font-small);
+}
+
+.mv-work-counts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mv-work-counts > [data-overdue] {
+  color: var(--color-danger);
+}
+
+.mv-work-counts > .mv-earned {
+  margin-left: auto;
+}
+
+@media (width >= 768px) {
+  .mv-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .mv-work-card {
+    padding: var(--space-5);
+  }
+}
+
+@media (width >= 1280px) {
+  .mv-card-grid[data-columns='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,9 +1,9 @@
-import { AppError } from '@/shared/kernel/app-error'
 import type { EventBus } from '@/shared/kernel/event-bus'
 
 import type { ProjectRef } from '../domain/parents'
-import { isOpen, type Task } from '../domain/task'
+import type { Task } from '../domain/task'
 import { parseDraft, type TaskDraft } from '../domain/task-draft'
+import { assertOpen } from './assert-open'
 import type { WorkEvents } from './events'
 import type { TaskRepository } from './ports'
 
@@ -43,8 +43,4 @@ export function createTaskCommands(
       events.publish('taskRemoved', { taskId: id })
     },
   }
-}
-
-function assertOpen(task: Task) {
-  if (!isOpen(task)) throw new AppError('CONFLICT')
 }

@@ -7,6 +7,7 @@ import { formatDate, formatDayMonth } from '@/shared/text/dates'
 import { defaultPoints, type Difficulty } from './difficulty'
 import type { ProjectRef } from './parents'
 import type { Task } from './task'
+import { textFields } from './text-fields'
 
 /** Всё, что пользователь может изменить в задаче. */
 export interface TaskDraft {
@@ -22,24 +23,12 @@ export interface TaskDraft {
   readonly goalId: string | null
 }
 
-export const TITLE_MAX = 255
-const DESCRIPTION_MAX = 5000
 const POINTS_MAX = 1000
 const POINTS_HINT = `Баллы — от 1 до ${POINTS_MAX}`
 
 /** Правила отдельных полей. У остальных полей черновика значения выбирают из готовых. */
 const FieldsSchema = v.looseObject({
-  title: v.pipe(
-    v.string(),
-    v.trim(),
-    v.nonEmpty('Введите название'),
-    v.maxLength(TITLE_MAX, `Название — не больше ${TITLE_MAX} символов`),
-  ),
-  description: v.pipe(
-    v.string(),
-    v.trim(),
-    v.maxLength(DESCRIPTION_MAX, `Описание — не больше ${DESCRIPTION_MAX} символов`),
-  ),
+  ...textFields,
   customPoints: v.nullable(
     v.pipe(
       v.number(POINTS_HINT),
