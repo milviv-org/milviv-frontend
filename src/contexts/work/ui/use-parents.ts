@@ -1,18 +1,27 @@
 import { computed } from 'vue'
 
-import { useLoad } from '@/shared/vue/use-load'
-
+import { useLiveLoad } from './use-live-load'
 import { useWork } from './work-injection'
+
+const PARENT_EVENTS = [
+  'projectCreated',
+  'projectUpdated',
+  'projectRemoved',
+  'goalCreated',
+  'goalUpdated',
+  'goalRemoved',
+] as const
 
 /** Проекты и цели для выбора и для подписей в карточках. */
 export function useParents() {
   const { parents } = useWork()
-  const { data, error } = useLoad(
+  const { data, error } = useLiveLoad(
     () => null,
     async (_params, signal) => {
       const [projects, goals] = await Promise.all([parents.projects(signal), parents.goals(signal)])
       return { projects, goals }
     },
+    PARENT_EVENTS,
   )
 
   const projects = computed(() => data.value?.projects ?? [])

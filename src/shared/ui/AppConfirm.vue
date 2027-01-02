@@ -12,8 +12,12 @@ import IconTrash from '~icons/lucide/trash-2'
 
 import AppButton from './AppButton.vue'
 
-/** Подтверждение необратимого действия. Если действие можно вернуть, хватит уведомления. */
-const { loading, cancel = 'Отмена' } = defineProps<{
+/** Вопрос перед необратимым действием. Если действие можно вернуть, хватит уведомления. */
+const {
+  loading,
+  cancel = 'Отмена',
+  tone = 'danger',
+} = defineProps<{
   /** Вопрос с названием: «Удалить цель «Полумарафон»?» */
   title: string
   /** Последствия: что удалится, что останется. */
@@ -22,6 +26,8 @@ const { loading, cancel = 'Отмена' } = defineProps<{
   action: string
   /** Кнопка отказа. Своя нужна, когда «Отмена» звучит двусмысленно: «Оставить». */
   cancel?: string
+  /** `danger` — данные пропадут, `neutral` — останутся, `success` — хорошее завершение. */
+  tone?: 'danger' | 'neutral' | 'success'
   loading?: boolean
 }>()
 
@@ -40,7 +46,7 @@ function onOpenChange(next: boolean) {
       <AlertDialogOverlay class="mv-overlay" />
       <AlertDialogContent class="mv-modal mv-modal--sm">
         <header class="mv-modal__head mv-confirm__head">
-          <span class="mv-confirm__icon" aria-hidden="true"
+          <span class="mv-confirm__icon" :data-tone="tone" aria-hidden="true"
             ><slot name="icon"><IconTrash /></slot
           ></span>
           <AlertDialogTitle class="mv-modal__title">{{ title }}</AlertDialogTitle>
@@ -51,7 +57,13 @@ function onOpenChange(next: boolean) {
           <AlertDialogCancel as-child>
             <AppButton :disabled="loading">{{ cancel }}</AppButton>
           </AlertDialogCancel>
-          <AppButton variant="danger" :loading @click="emit('confirm')">{{ action }}</AppButton>
+          <AppButton
+            :variant="tone === 'danger' ? 'danger' : 'primary'"
+            :loading
+            @click="emit('confirm')"
+          >
+            {{ action }}
+          </AppButton>
         </footer>
       </AlertDialogContent>
     </AlertDialogPortal>
@@ -74,5 +86,15 @@ function onOpenChange(next: boolean) {
   border-radius: 50%;
   background: var(--color-danger-soft);
   color: var(--color-danger);
+}
+
+.mv-confirm__icon[data-tone='neutral'] {
+  background: var(--color-surface-active);
+  color: var(--color-text-muted);
+}
+
+.mv-confirm__icon[data-tone='success'] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
 }
 </style>

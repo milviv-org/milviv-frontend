@@ -5,7 +5,7 @@ import { ref } from 'vue'
 import type { User } from '@/contexts/identity'
 import { usePointsBalance } from '@/contexts/rewards'
 
-import { TaskEditor } from '@/contexts/work'
+import { WorkEditors } from '@/contexts/work'
 
 import AppSidebar from './AppSidebar.vue'
 import AppTabBar from './AppTabBar.vue'
@@ -35,11 +35,11 @@ void usePointsBalance().refresh()
       <main class="mv-shell__main"><slot /></main>
     </div>
     <template v-if="!isDesktop">
-      <CreateTaskButton class="mv-shell__create" />
+      <CreateTaskButton v-if="!$route.meta.parent" class="mv-shell__create" />
       <AppTabBar v-model:more-open="isMoreOpen" />
       <MoreDrawer v-model:open="isMoreOpen" :user />
     </template>
-    <TaskEditor />
+    <WorkEditors />
   </div>
 </template>
 

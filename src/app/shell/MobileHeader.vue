@@ -1,19 +1,31 @@
 <script setup lang="ts">
 import { useWindowScroll } from '@vueuse/core'
 import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import IconArrowLeft from '~icons/lucide/arrow-left'
 
 import { PointsBadge } from '@/contexts/rewards'
+import { AppButton } from '@/shared/ui'
 
-/** Шапка телефона и планшета. Название раздела появляется, когда заголовок страницы уехал вверх. */
+import { ALL_SECTIONS } from '../sections'
+
+/** Шапка телефона и планшета. У страницы объекта слева «Назад», у раздела — название: оно
+ *  появляется, когда заголовок страницы уехал вверх. */
 const TITLE_HEIGHT = 40
 
 const { y } = useWindowScroll()
 const isScrolled = computed(() => y.value > TITLE_HEIGHT)
+
+const route = useRoute()
+const parent = computed(() => ALL_SECTIONS.find(({ name }) => name === route.meta.parent))
 </script>
 
 <template>
   <header class="mv-header" :data-scrolled="isScrolled || undefined">
-    <span class="mv-header__title" aria-hidden="true">{{ $route.meta.title }}</span>
+    <AppButton v-if="parent" class="mv-header__back" variant="ghost" :to="parent.path">
+      <IconArrowLeft />{{ parent.title }}
+    </AppButton>
+    <span v-else class="mv-header__title" aria-hidden="true">{{ $route.meta.title }}</span>
     <PointsBadge />
   </header>
 </template>
@@ -29,6 +41,10 @@ const isScrolled = computed(() => y.value > TITLE_HEIGHT)
   transition:
     background-color var(--duration-base) var(--ease-standard),
     border-color var(--duration-base) var(--ease-standard);
+}
+
+.mv-header__back {
+  margin: 0 auto 0 calc(-1 * var(--space-3));
 }
 
 .mv-header__title {

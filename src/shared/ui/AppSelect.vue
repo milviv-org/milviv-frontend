@@ -10,6 +10,7 @@ import {
   SelectValue,
   SelectViewport,
 } from 'reka-ui'
+import { computed } from 'vue'
 import IconCheck from '~icons/lucide/check'
 import IconChevronDown from '~icons/lucide/chevron-down'
 
@@ -17,7 +18,7 @@ import AppClearButton from './AppClearButton.vue'
 import AppField from './AppField.vue'
 import { findValue, type ChoiceOption } from './choice-option'
 
-const { options } = defineProps<{
+const { options, placeholder } = defineProps<{
   options: readonly ChoiceOption<Value>[]
   label: string
   placeholder?: string
@@ -29,6 +30,12 @@ const { options } = defineProps<{
 }>()
 
 const model = defineModel<Value | null>({ required: true })
+
+/** Значение есть, а названия ещё нет: список грузится. «Не выбрано» здесь было бы неправдой. */
+const emptyText = computed(() => {
+  const isUnknown = model.value !== null && !options.some(({ value }) => value === model.value)
+  return isUnknown ? '…' : placeholder
+})
 
 function onSelect(value: unknown) {
   model.value = findValue(options, value) ?? null
@@ -43,7 +50,7 @@ function onSelect(value: unknown) {
         :data-clearable="(optional && model !== null) || undefined"
         v-bind="control"
       >
-        <SelectValue class="mv-select__value" :placeholder />
+        <SelectValue class="mv-select__value" :placeholder="emptyText" />
         <IconChevronDown />
       </SelectTrigger>
       <SelectPortal>

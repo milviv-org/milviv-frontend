@@ -8,7 +8,13 @@ import {
 
 import { loadLoginPage, loadRegisterPage, type Session } from '@/contexts/identity'
 
-import { loadTasksPage } from '@/contexts/work'
+import {
+  loadGoalPage,
+  loadGoalsPage,
+  loadProjectPage,
+  loadProjectsPage,
+  loadTasksPage,
+} from '@/contexts/work'
 
 import NotFoundPage from './pages/NotFoundPage.vue'
 import SectionStub from './pages/SectionStub.vue'
@@ -23,12 +29,16 @@ declare module 'vue-router' {
     guest?: boolean
     /** Какой раздел выделить в меню. */
     section?: string
+    /** Страница одного объекта: имя маршрута списка, куда ведёт «Назад». */
+    parent?: string
   }
 }
 
 /** Готовые разделы. У остальных пока заглушка. */
 const SECTION_PAGES: Readonly<Record<string, RouteComponent | undefined>> = {
   tasks: loadTasksPage,
+  projects: loadProjectsPage,
+  goals: loadGoalsPage,
 }
 
 const routes: RouteRecordRaw[] = [
@@ -50,6 +60,20 @@ const routes: RouteRecordRaw[] = [
     component: SECTION_PAGES[name] ?? SectionStub,
     meta: { title, section: name },
   })),
+  {
+    path: '/projects/:id',
+    name: 'project',
+    component: loadProjectPage,
+    props: true,
+    meta: { title: 'Проект', section: 'projects', parent: 'projects' },
+  },
+  {
+    path: '/goals/:id',
+    name: 'goal',
+    component: loadGoalPage,
+    props: true,
+    meta: { title: 'Цель', section: 'goals', parent: 'goals' },
+  },
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',

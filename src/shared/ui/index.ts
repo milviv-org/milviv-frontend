@@ -1,5 +1,6 @@
 // Базовые компоненты по дизайн-системе. О задачах, целях и наградах они не знают.
 // Посмотреть все: corepack pnpm dev → /ui-kit.html
+export { default as AppActions, type PageAction } from './AppActions.vue'
 export { default as AppBadge } from './AppBadge.vue'
 export { default as AppButton } from './AppButton.vue'
 export { default as AppCheckbox } from './AppCheckbox.vue'
@@ -14,9 +15,11 @@ export { default as AppLoadError } from './AppLoadError.vue'
 export { default as AppMenu } from './AppMenu.vue'
 export { default as AppMenuItem } from './AppMenuItem.vue'
 export { default as AppPage } from './AppPage.vue'
+export { default as AppPagedList } from './AppPagedList.vue'
 export { default as AppPager } from './AppPager.vue'
 export { default as AppProgress } from './AppProgress.vue'
 export { default as AppSearch } from './AppSearch.vue'
+export { default as AppSection } from './AppSection.vue'
 export { default as AppSegmented } from './AppSegmented.vue'
 export { default as AppSelect } from './AppSelect.vue'
 export { default as AppSheet } from './AppSheet.vue'

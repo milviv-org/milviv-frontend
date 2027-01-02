@@ -26,7 +26,12 @@ export function formatDeadline(deadline: IsoDate, today = todayUtc()): string {
   if (days === 0) return 'сегодня'
   if (days === 1) return 'завтра'
   if (days < 0) return `просрочено на ${countOf(-days, ['день', 'дня', 'дней'])}`
-  return `до ${short.format(Date.parse(deadline)).replace('.', '')}${otherYear(deadline, today)}`
+  return formatUntil(deadline, today)
+}
+
+/** «до 31 окт», даже если дата прошла */
+export function formatUntil(date: IsoDate, today = todayUtc()): string {
+  return `до ${short.format(Date.parse(date)).replace('.', '')}${otherYear(date, today)}`
 }
 
 /** Момент в прошлом: «сегодня, 09:10» или «пн, 19 октября» */

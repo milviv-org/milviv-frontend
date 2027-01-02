@@ -12,6 +12,12 @@ const { tabs } = defineProps<{
 
 const model = defineModel<Value>({ required: true })
 
+defineSlots<{
+  default(): unknown
+  /** Фильтр справа от вкладок. На телефоне — под ними. */
+  aside?(): unknown
+}>()
+
 function onSelect(value: unknown) {
   model.value = findValue(tabs, value) ?? model.value
 }
@@ -19,18 +25,21 @@ function onSelect(value: unknown) {
 
 <template>
   <TabsRoot class="mv-tabs-root" :model-value="model" @update:model-value="onSelect">
-    <TabsList class="mv-tabs" :aria-label="label">
-      <TabsTrigger
-        v-for="tab in tabs"
-        :key="tab.value"
-        class="mv-tab"
-        :value="tab.value"
-        :disabled="tab.disabled"
-      >
-        {{ tab.label }}
-        <span v-if="tab.count !== undefined" class="mv-tab__count">{{ tab.count }}</span>
-      </TabsTrigger>
-    </TabsList>
+    <div class="mv-tabs-row">
+      <TabsList class="mv-tabs" :aria-label="label">
+        <TabsTrigger
+          v-for="tab in tabs"
+          :key="tab.value"
+          class="mv-tab"
+          :value="tab.value"
+          :disabled="tab.disabled"
+        >
+          {{ tab.label }}
+          <span v-if="tab.count !== undefined" class="mv-tab__count">{{ tab.count }}</span>
+        </TabsTrigger>
+      </TabsList>
+      <div v-if="$slots.aside" class="mv-tabs-row__aside"><slot name="aside" /></div>
+    </div>
     <TabsContent :value="model"><slot /></TabsContent>
   </TabsRoot>
 </template>
@@ -41,8 +50,29 @@ function onSelect(value: unknown) {
   min-width: 0;
 }
 
+.mv-tabs-row__aside {
+  margin-top: var(--space-4);
+}
+
+@media (width >= 768px) {
+  .mv-tabs-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    box-shadow: inset 0 -1px var(--color-border);
+  }
+
+  .mv-tabs-row__aside {
+    flex: none;
+    width: 240px;
+    margin: 0 0 var(--space-2);
+  }
+}
+
 .mv-tabs {
   display: flex;
+  min-width: 0;
   gap: var(--space-1);
   overflow-x: auto;
   box-shadow: inset 0 -1px var(--color-border);

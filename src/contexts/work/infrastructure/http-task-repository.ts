@@ -2,6 +2,7 @@ import { AppError, isAppError } from '@/shared/kernel/app-error'
 import type { HttpClient } from '@/shared/http/http-client'
 
 import type { TaskRepository } from '../application/ports'
+import { readPage } from './read-pages'
 import { toTask, toTaskBody, type TaskDto } from './task-dto'
 
 export const PAGE_SIZE = 20
@@ -9,22 +10,13 @@ export const PAGE_SIZE = 20
 export function createHttpTaskRepository(http: HttpClient): TaskRepository {
   return {
     async list({ status, projectId, goalId, text }, page, signal) {
-      const { items } = await http.request<{ items: TaskDto[] }>('GET', '/tasks', {
-        // API не сообщает общее число задач. Просим на одну больше: пришла — есть следующая страница.
-        query: {
-          status,
-          projectId,
-          goalId,
-          q: text,
-          limit: PAGE_SIZE + 1,
-          offset: (page - 1) * PAGE_SIZE,
-        },
-        signal,
-      })
-      return { tasks: items.slice(0, PAGE_SIZE).map(toTask), hasNext: items.length > PAGE_SIZE }
+      const query = { status, projectId, goalId, q: text }
+      const request = { query, page, size: PAGE_SIZE, signal }
+      const { items, hasNext } = await readPage<TaskDto>(http, '/tasks', request)
+      return { items: items.map(toTask), hasNext }
     },
-    async get(id) {
-      return toTask(await http.request<TaskDto>('GET', `/tasks/${id}`))
+    async get(id, signal) {
+      return toTask(await http.request<TaskDto>('GET', `/tasks/${id}`, { signal }))
     },
     async create(draft) {
       return withDraftFields(async () =>

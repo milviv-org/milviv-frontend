@@ -4,10 +4,15 @@ import type { HttpClient } from '@/shared/http/http-client'
 import type { EventBus } from '@/shared/kernel/event-bus'
 
 import type { WorkEvents } from './application/events'
+import { createGoalCommands } from './application/goal-commands'
+import { createProjectCommands } from './application/project-commands'
 import { createTaskCommands } from './application/task-commands'
+import { createHttpGoalRepository } from './infrastructure/http-goal-repository'
 import { createHttpParentCatalog } from './infrastructure/http-parent-catalog'
+import { createHttpProgressCatalog } from './infrastructure/http-progress-catalog'
+import { createHttpProjectRepository } from './infrastructure/http-project-repository'
 import { createHttpTaskRepository } from './infrastructure/http-task-repository'
-import { createTaskEditor } from './ui/task-editor'
+import { createEditors } from './ui/editors'
 import type { Work } from './ui/work-injection'
 
 export type { Work, WorkEvents }
@@ -15,15 +20,28 @@ export { provideWork, useWork } from './ui/work-injection'
 
 export function createWork(http: HttpClient, events: EventBus<WorkEvents>): Work {
   const tasks = createHttpTaskRepository(http)
+  const projects = createHttpProjectRepository(http)
+  const goals = createHttpGoalRepository(http)
   return {
     tasks,
-    commands: createTaskCommands(tasks, events),
+    projects,
+    goals,
+    commands: {
+      tasks: createTaskCommands(tasks, events),
+      projects: createProjectCommands(projects, events),
+      goals: createGoalCommands(goals, events),
+    },
+    progress: createHttpProgressCatalog(http),
     parents: createHttpParentCatalog(http),
     events,
-    editor: createTaskEditor(),
+    editors: createEditors(),
   }
 }
 
-export const loadTasksPage = () => import('./ui/TasksPage.vue')
-/** Форма с календарём тяжёлая, а нужна не сразу. */
-export const TaskEditor = defineAsyncComponent(() => import('./ui/TaskEditor.vue'))
+export const loadTasksPage = () => import('./ui/tasks/TasksPage.vue')
+export const loadProjectsPage = () => import('./ui/projects/ProjectsPage.vue')
+export const loadProjectPage = () => import('./ui/projects/ProjectPage.vue')
+export const loadGoalsPage = () => import('./ui/goals/GoalsPage.vue')
+export const loadGoalPage = () => import('./ui/goals/GoalPage.vue')
+/** Формы с календарём тяжёлые, а нужны не сразу. */
+export const WorkEditors = defineAsyncComponent(() => import('./ui/WorkEditors.vue'))

@@ -2,17 +2,32 @@ import { createInjection } from '@/shared/vue/injection'
 import type { EventBus } from '@/shared/kernel/event-bus'
 
 import type { WorkEvents } from '../application/events'
-import type { ParentCatalog, TaskRepository } from '../application/ports'
+import type { GoalCommands } from '../application/goal-commands'
+import type {
+  GoalRepository,
+  ParentCatalog,
+  ProgressCatalog,
+  ProjectRepository,
+  TaskRepository,
+} from '../application/ports'
+import type { ProjectCommands } from '../application/project-commands'
 import type { TaskCommands } from '../application/task-commands'
-import type { TaskEditor } from './task-editor'
+import type { Editors } from './editors'
 
-/** Всё, что нужно экранам контекста. Менять задачи можно только через `commands`. */
+/** Всё, что нужно экранам контекста. Менять данные можно только через `commands`. */
 export interface Work {
   readonly tasks: Pick<TaskRepository, 'list' | 'get'>
-  readonly commands: TaskCommands
+  readonly projects: Pick<ProjectRepository, 'list' | 'get'>
+  readonly goals: Pick<GoalRepository, 'list' | 'get'>
+  readonly commands: {
+    readonly tasks: TaskCommands
+    readonly projects: ProjectCommands
+    readonly goals: GoalCommands
+  }
+  readonly progress: ProgressCatalog
   readonly parents: ParentCatalog
   readonly events: Pick<EventBus<WorkEvents>, 'subscribe'>
-  readonly editor: TaskEditor
+  readonly editors: Editors
 }
 
 export const { provide: provideWork, use: useWork } = createInjection<Work>('Work')
