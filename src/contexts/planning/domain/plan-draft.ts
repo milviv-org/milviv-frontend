@@ -5,7 +5,7 @@ import { addDays, type IsoDate } from '@/shared/kernel/iso-date'
 
 import { clockOf, DAY_MINUTES, minutesOf, type ClockTime } from './clock'
 import type { Plan, PlanSchedule } from './plan'
-import { weekdayIndex, weekdayOf, WEEKDAYS, type Weekday } from './weekday'
+import { weekdayIndex, weekdayOf, WEEKDAYS, type Weekday } from '@/shared/kernel/weekday'
 
 /** Всё, что вводят в форме. Дата и дни хранятся оба, чтобы смена типа ничего не стирала. */
 export interface PlanDraft {

@@ -1,6 +1,13 @@
 import { expect, it } from 'vitest'
 
-import { formatDate, formatDayHeading, formatDeadline, formatMoment } from './dates'
+import {
+  formatDate,
+  formatDayHeading,
+  formatDeadline,
+  formatMoment,
+  formatMonth,
+  formatPeriod,
+} from './dates'
 
 const TODAY = '2026-10-22'
 
@@ -33,4 +40,15 @@ it('время показывает только для сегодняшнего
   const now = new Date(2026, 9, 22, 15)
   expect(formatMoment(new Date(2026, 9, 22, 9, 10).toISOString(), now)).toBe('сегодня, 09:10')
   expect(formatMoment(new Date(2026, 9, 19, 9, 10).toISOString(), now)).toBe('пн, 19 октября')
+})
+
+it('период коротко, а год — только когда он не текущий', () => {
+  const plain = (text: string) => text.replace(/\s/g, ' ')
+  const today = '2026-10-22'
+  expect(plain(formatPeriod({ from: '2026-10-19', to: '2026-10-25' }, today))).toBe('19–25 октября')
+  expect(plain(formatPeriod({ from: today, to: today }, today))).toBe('22 октября')
+  expect(plain(formatPeriod({ from: '2025-12-28', to: '2026-01-03' }, today))).toBe(
+    '28 декабря 2025 – 3 января 2026',
+  )
+  expect(plain(formatMonth('2026-10-01'))).toBe('Октябрь 2026')
 })

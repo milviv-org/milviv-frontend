@@ -1,9 +1,10 @@
 import { computed, type Ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { todayUtc, type IsoDate } from '@/shared/kernel/iso-date'
+import { parseIsoDate, type IsoDate } from '@/shared/kernel/iso-date'
+import { isWithin } from '@/shared/kernel/period'
 
-import { isWithin, neighbour, periodOf, startDay, type CalendarView } from '../domain/period'
+import { neighbour, periodOf, startDay, type CalendarView } from '../domain/period'
 
 /** Что показывает календарь. Живёт в адресе, чтобы «Назад» возвращал на то же место. */
 export function useCalendarAddress(today: Ref<IsoDate>) {
@@ -11,11 +12,11 @@ export function useCalendarAddress(today: Ref<IsoDate>) {
   const router = useRouter()
 
   const view = computed<CalendarView>(() => (route.query.view === 'week' ? 'week' : 'month'))
-  const date = computed(() => parseDate(route.query.date) ?? today.value)
+  const date = computed(() => parseIsoDate(route.query.date) ?? today.value)
   const period = computed(() => periodOf(view.value, date.value))
   /** Открытый день. В другом периоде его не бывает. */
   const day = computed(() => {
-    const opened = parseDate(route.query.day)
+    const opened = parseIsoDate(route.query.day)
     return opened && isWithin(period.value, opened) ? opened : null
   })
 
@@ -42,11 +43,4 @@ export function useCalendarAddress(today: Ref<IsoDate>) {
       void router[day.value ? 'replace' : 'push']({ query: { ...route.query, day: next } }),
     closeDay: () => void router.replace({ query: { ...route.query, day: undefined } }),
   }
-}
-
-/** Адрес могли исправить вручную. `null` — такой даты нет. */
-function parseDate(value: unknown): IsoDate | null {
-  if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d$/.test(value)) return null
-  const time = Date.parse(value)
-  return !Number.isNaN(time) && todayUtc(new Date(time)) === value ? value : null
 }

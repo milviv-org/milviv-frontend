@@ -5,7 +5,8 @@ import IconRight from '~icons/lucide/chevron-right'
 
 import { AppButton, AppIconButton, AppSegmented, AppSpinner } from '@/shared/ui'
 
-import type { CalendarView, Period } from '../domain/period'
+import type { CalendarView } from '../domain/period'
+import type { Period } from '@/shared/kernel/period'
 import { periodTitle } from './calendar-text'
 
 const { view, period } = defineProps<{ view: CalendarView; period: Period; isLoading: boolean }>()

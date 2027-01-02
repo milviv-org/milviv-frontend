@@ -15,6 +15,7 @@ import {
   TaskReflection,
 } from '@/contexts/reflection'
 import { createRewards, provideRewards } from '@/contexts/rewards'
+import { createStatistics, provideStatistics, type StatisticsEvents } from '@/contexts/statistics'
 import { createWork, provideWork, type WorkEvents } from '@/contexts/work'
 import { createBrowserRefreshEnvironment } from '@/shared/http/browser-refresh-environment'
 import { createHttpClient } from '@/shared/http/http-client'
@@ -36,6 +37,8 @@ const CALENDAR_EVENTS = [
   'projectUpdated',
   'projectRemoved',
 ] as const
+/** В статистике есть ещё и цели. */
+const STATISTICS_EVENTS = [...CALENDAR_EVENTS, 'goalCreated', 'goalUpdated', 'goalRemoved'] as const
 
 /** Единственное место, где модули узнают друг о друге. */
 export function compose(app: App): void {
@@ -47,6 +50,7 @@ export function compose(app: App): void {
   const identityEvents = createEventBus<IdentityEvents>()
   const workEvents = createEventBus<WorkEvents>()
   const planningEvents = createEventBus<PlanningEvents>()
+  const statisticsEvents = createEventBus<StatisticsEvents>()
 
   const session = createIdentity(http, identityEvents)
   const rewards = createRewards(http)
@@ -79,10 +83,15 @@ export function compose(app: App): void {
     workEvents.subscribe(name, () => planningEvents.publish('workChanged', null))
   }
 
+  for (const name of STATISTICS_EVENTS) {
+    workEvents.subscribe(name, () => statisticsEvents.publish('workChanged', null))
+  }
+
   provideSession(app, session)
   provideRewards(app, rewards)
   provideWork(app, work)
   providePlanning(app, planning)
   provideReflection(app, createReflection(http))
+  provideStatistics(app, createStatistics({ http, events: statisticsEvents }))
   app.use(router)
 }

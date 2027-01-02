@@ -1,9 +1,10 @@
 import { daysBetween, type IsoDate } from '@/shared/kernel/iso-date'
-import { formatDayHeading } from '@/shared/text/dates'
+import type { Period } from '@/shared/kernel/period'
+import { formatDayHeading, formatMonth } from '@/shared/text/dates'
 import { countOf } from '@/shared/text/number'
 
 import type { CalendarDay } from '../domain/calendar'
-import type { CalendarView, Period } from '../domain/period'
+import type { CalendarView } from '../domain/period'
 
 const range = new Intl.DateTimeFormat('ru-RU', {
   day: 'numeric',
@@ -11,16 +12,12 @@ const range = new Intl.DateTimeFormat('ru-RU', {
   year: 'numeric',
   timeZone: 'UTC',
 })
-const month = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 /** «Октябрь 2026» или «19–25 октября 2026» */
-export function periodTitle(view: CalendarView, { from, to }: Period): string {
-  const title =
-    view === 'month'
-      ? month.format(Date.parse(from))
-      : range.formatRange(Date.parse(from), Date.parse(to))
-  return title.charAt(0).toUpperCase() + title.slice(1).replaceAll(/\sг\./g, '')
-}
+export const periodTitle = (view: CalendarView, { from, to }: Period): string =>
+  view === 'month'
+    ? formatMonth(from)
+    : range.formatRange(Date.parse(from), Date.parse(to)).replaceAll(/\sг\./g, '')
 
 export const plansText = (count: number) => countOf(count, ['план', 'плана', 'планов'])
 
