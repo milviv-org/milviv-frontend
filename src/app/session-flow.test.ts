@@ -43,7 +43,8 @@ async function start(address: string, signedIn: typeof anna | null) {
     postMessage: vi.fn(),
     onmessage: null,
   }
-  reactToSession({ events, session, rewards, router, tabs })
+  const preferences = { stop: vi.fn() }
+  reactToSession({ events, session, rewards, preferences, router, tabs })
 
   await router.push(address)
   const currentAddress = () => router.currentRoute.value.fullPath
@@ -51,7 +52,16 @@ async function start(address: string, signedIn: typeof anna | null) {
     tabs.onmessage?.call({} as BroadcastChannel, new MessageEvent('message'))
     await flushPromises()
   }
-  return { server, session, rewards, router, tabs, currentAddress, messageFromOtherTab }
+  return {
+    server,
+    session,
+    rewards,
+    preferences,
+    router,
+    tabs,
+    currentAddress,
+    messageFromOtherTab,
+  }
 }
 
 it('гостя отправляет на вход, а потом возвращает на нужную страницу', async () => {
@@ -82,6 +92,7 @@ it('при выходе стирает баланс и уведомления, �
   await flushPromises()
   expect(app.session.user.value).toBeNull()
   expect(app.rewards.balance.points.value).toBeNull()
+  expect(app.preferences.stop).toHaveBeenCalledOnce()
   expect(toast.items.value).toEqual([])
   expect(app.currentAddress()).toBe('/login')
   expect(app.tabs.postMessage).toHaveBeenCalledOnce()

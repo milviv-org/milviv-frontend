@@ -8,8 +8,8 @@ import {
   AppButton,
   AppConfirm,
   AppLoadError,
-  AppPage,
   AppSkeleton,
+  AppSubpage,
   toast,
 } from '@/shared/ui'
 import { useLoad } from '@/shared/vue/use-load'
@@ -18,8 +18,6 @@ import { OWN_QUESTIONS_MAX, type Question } from '../domain/question'
 import OwnQuestions from './OwnQuestions.vue'
 import QuestionForm from './QuestionForm.vue'
 import { useReflection } from './reflection-injection'
-
-const PARENT = { title: 'Настройки', to: { name: 'settings' } }
 
 const { questions, commands } = useReflection()
 const { data, error, reload } = useLoad(
@@ -60,14 +58,8 @@ async function remove(question: Question) {
 </script>
 
 <template>
-  <AppPage title="Вопросы рефлексии" :parent="PARENT" actions-below>
-    <template #details>
-      <p class="mv-muted">
-        MILVIV задаёт их после выполнения задачи. Новым задачам назначаются стандартные, свои
-        выбирайте на странице задачи.
-      </p>
-    </template>
-    <template #actions>
+  <AppSubpage title="Рефлексия" hint="Вопросы, которые MILVIV задаёт после выполнения задачи.">
+    <template #action>
       <AppButton
         variant="primary"
         :disabled="!data || own.length >= OWN_QUESTIONS_MAX"
@@ -76,13 +68,16 @@ async function remove(question: Question) {
         <IconPlus />Добавить
       </AppButton>
     </template>
+    <p class="mv-small mv-muted">
+      Новым задачам назначаются стандартные вопросы. Свои выбирайте на странице задачи.
+    </p>
     <AppLoadError v-if="error" :error @retry="reload" />
     <AppSkeleton v-else-if="!data" height="320px" />
     <template v-else>
       <OwnQuestions :questions="own" @edit="openForm" @remove="askRemove" />
       <section class="mv-question-group" aria-labelledby="standard-questions">
         <header>
-          <h2 id="standard-questions">Стандартные вопросы</h2>
+          <h3 id="standard-questions">Стандартные вопросы</h3>
           <span>Только просмотр</span>
         </header>
         <ul>
@@ -93,7 +88,7 @@ async function remove(question: Question) {
         </ul>
       </section>
     </template>
-  </AppPage>
+  </AppSubpage>
   <QuestionForm
     v-if="form"
     :key="form.id"

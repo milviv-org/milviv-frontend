@@ -5,13 +5,18 @@ import IconKey from '~icons/lucide/key-round'
 import IconLock from '~icons/lucide/lock'
 import IconShield from '~icons/lucide/shield-check'
 
-import { AppBadge, AppButton, AppLoadError, AppPage, AppSkeleton } from '@/shared/ui'
+import {
+  AppBadge,
+  AppButton,
+  AppIconTile,
+  AppLoadError,
+  AppSkeleton,
+  AppSubpage,
+} from '@/shared/ui'
 import { useLoad } from '@/shared/vue/use-load'
 
 import { useRewards } from '../rewards-injection'
 import HiddenPasswordForm from './HiddenPasswordForm.vue'
-
-const PARENT = { title: 'Настройки', to: { name: 'settings' } }
 
 const { hidden } = useRewards()
 const {
@@ -34,22 +39,16 @@ function openForm() {
 </script>
 
 <template>
-  <AppPage
-    title="Скрытые награды"
-    subtitle="Пароль, который защищает их от чужих глаз."
-    :parent="PARENT"
-  >
+  <AppSubpage title="Скрытые награды" hint="Пароль, который защищает их от чужих глаз.">
     <AppLoadError v-if="error" :error @retry="reload" />
     <AppSkeleton v-else-if="isPasswordSet === undefined" height="140px" />
     <template v-else>
       <section class="mv-hidden-password" aria-labelledby="hidden-password-title">
-        <span class="mv-hidden-password__icon" aria-hidden="true">
-          <component :is="isPasswordSet ? IconShield : IconLock" />
-        </span>
+        <AppIconTile><component :is="isPasswordSet ? IconShield : IconLock" /></AppIconTile>
         <div>
-          <h2 id="hidden-password-title">
+          <h3 id="hidden-password-title">
             {{ isPasswordSet ? 'Пароль задан' : 'Пароль не задан' }}
-          </h2>
+          </h3>
           <AppBadge v-if="isPasswordSet" tone="success">Защищено</AppBadge>
           <p class="mv-small mv-muted">
             {{
@@ -71,7 +70,7 @@ function openForm() {
         </p>
       </div>
     </template>
-  </AppPage>
+  </AppSubpage>
   <HiddenPasswordForm
     v-if="formId"
     :key="formId"
@@ -90,16 +89,6 @@ function openForm() {
   background: var(--color-surface);
 }
 
-.mv-hidden-password__icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-hover);
-}
-
 .mv-hidden-password > div {
   display: flex;
   flex-wrap: wrap;
@@ -107,7 +96,7 @@ function openForm() {
   align-items: center;
 }
 
-.mv-hidden-password h2 {
+.mv-hidden-password h3 {
   font: var(--font-body-strong);
 }
 

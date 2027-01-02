@@ -13,6 +13,7 @@ import { createHttpProgressCatalog } from './infrastructure/http-progress-catalo
 import { createHttpProjectRepository } from './infrastructure/http-project-repository'
 import { createHttpTaskRepository } from './infrastructure/http-task-repository'
 import { createHttpTodayReader } from './infrastructure/http-today-reader'
+import { readActiveTasks } from './infrastructure/read-active-tasks'
 import { createEditors } from './ui/editors'
 import type { TaskPanels } from './ui/task-panels'
 import type { Work } from './ui/work-injection'
@@ -46,6 +47,7 @@ export function createWork({ http, events, panels }: WorkOptions): Work {
     progress: createHttpProgressCatalog(http),
     parents: createHttpParentCatalog(http),
     today: createHttpTodayReader(http),
+    readActiveTasks: (signal) => readActiveTasks(http, signal),
     events,
     editors: createEditors(),
     panels,

@@ -9,8 +9,7 @@ import {
 import { loadLoginPage, loadRegisterPage, type Session } from '@/contexts/identity'
 
 import { loadCalendarPage } from '@/contexts/planning'
-import { loadQuestionsPage } from '@/contexts/reflection'
-import { loadHiddenRewardsPage, loadRewardsPage } from '@/contexts/rewards'
+import { loadRewardsPage } from '@/contexts/rewards'
 import { loadStatisticsPage } from '@/contexts/statistics'
 import {
   loadGoalPage,
@@ -23,9 +22,9 @@ import {
 
 import NotFoundPage from './pages/NotFoundPage.vue'
 import SectionStub from './pages/SectionStub.vue'
-import SettingsPage from './pages/SettingsPage.vue'
 import { returnQuery } from './return-address'
-import { ALL_SECTIONS } from './sections'
+import { MAIN_SECTIONS } from './sections'
+import { settingsRoutes } from './settings-routes'
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -54,7 +53,6 @@ const SECTION_PAGES: Readonly<Record<string, RouteComponent | undefined>> = {
   calendar: loadCalendarPage,
   rewards: loadRewardsPage,
   statistics: loadStatisticsPage,
-  settings: SettingsPage,
 }
 
 const routes: RouteRecordRaw[] = [
@@ -70,7 +68,7 @@ const routes: RouteRecordRaw[] = [
     component: loadRegisterPage,
     meta: { title: 'Регистрация', guest: true },
   },
-  ...ALL_SECTIONS.map(({ name, path, title }) => ({
+  ...MAIN_SECTIONS.map(({ name, path, title }) => ({
     path,
     name,
     component: SECTION_PAGES[name] ?? SectionStub,
@@ -97,18 +95,7 @@ const routes: RouteRecordRaw[] = [
     props: true,
     meta: { title: 'Цель', section: 'goals', parent: 'goals' },
   },
-  {
-    path: '/settings/reflection',
-    name: 'reflection-questions',
-    component: loadQuestionsPage,
-    meta: { title: 'Вопросы рефлексии', section: 'settings', parent: 'settings' },
-  },
-  {
-    path: '/settings/hidden-rewards',
-    name: 'hidden-rewards',
-    component: loadHiddenRewardsPage,
-    meta: { title: 'Скрытые награды', section: 'settings', parent: 'settings' },
-  },
+  settingsRoutes,
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',

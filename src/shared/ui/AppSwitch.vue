@@ -6,6 +6,10 @@ defineProps<{
   /** Называет включённое состояние: «Звук поощрений», а не «Выключить звук». */
   label: string
   disabled?: boolean
+  /** Название уже написано рядом: его слышит только скринридер. */
+  hideLabel?: boolean
+  /** `id` пояснения рядом с выключателем. */
+  describedBy?: string
 }>()
 
 const model = defineModel<boolean>({ required: true })
@@ -13,15 +17,16 @@ const model = defineModel<boolean>({ required: true })
 
 <template>
   <label class="mv-switch">
-    <SwitchRoot v-model="model" class="mv-switch__track" :disabled>
+    <SwitchRoot v-model="model" class="mv-switch__track" :aria-describedby="describedBy" :disabled>
       <SwitchThumb class="mv-switch__thumb" />
     </SwitchRoot>
-    {{ label }}
+    <span :class="{ 'mv-sr-only': hideLabel }">{{ label }}</span>
   </label>
 </template>
 
 <style>
 .mv-switch {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);

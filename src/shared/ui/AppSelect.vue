@@ -27,6 +27,7 @@ const { options, placeholder } = defineProps<{
   /** Выбранное можно очистить крестиком. */
   optional?: boolean
   hideLabel?: boolean
+  disabled?: boolean
 }>()
 
 const model = defineModel<Value | null>({ required: true })
@@ -44,7 +45,7 @@ function onSelect(value: unknown) {
 
 <template>
   <AppField v-slot="{ control }" :label :hint :error :hide-label :optional="optional && !hideLabel">
-    <SelectRoot :model-value="model" @update:model-value="onSelect">
+    <SelectRoot :model-value="model" :disabled @update:model-value="onSelect">
       <SelectTrigger
         class="mv-input mv-select"
         :data-clearable="(optional && model !== null) || undefined"

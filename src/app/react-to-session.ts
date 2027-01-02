@@ -1,6 +1,7 @@
 import type { Router } from 'vue-router'
 
 import type { IdentityEvents, Session } from '@/contexts/identity'
+import type { Preferences } from '@/contexts/preferences'
 import type { Rewards } from '@/contexts/rewards'
 import type { EventBus } from '@/shared/kernel/event-bus'
 import { toast } from '@/shared/ui'
@@ -11,13 +12,16 @@ interface Participants {
   readonly events: EventBus<IdentityEvents>
   readonly session: Pick<Session, 'end'>
   readonly rewards: Pick<Rewards, 'clear'>
+  readonly preferences: Pick<Preferences, 'stop'>
   readonly router: Router
   /** Канал между вкладками. Содержимое сообщения не важно: данные в нём не передаём. */
   readonly tabs: Pick<BroadcastChannel, 'postMessage' | 'onmessage'>
 }
 
 /** Что происходит в приложении при входе и выходе. */
-export function reactToSession({ events, session, rewards, router, tabs }: Participants): void {
+export function reactToSession(participants: Participants): void {
+  const { events, session, rewards, preferences, router, tabs } = participants
+
   // Сбой перехода покажет App.vue через router.onError.
   const open = (...target: Parameters<Router['replace']>) => {
     router.replace(...target).catch(() => undefined)
@@ -34,6 +38,7 @@ export function reactToSession({ events, session, rewards, router, tabs }: Parti
 
   events.subscribe('signedOut', ({ reason }) => {
     rewards.clear()
+    preferences.stop()
     toast.clear()
     if (reason !== 'other-tab') tabs.postMessage(null)
     if (reason !== 'expired') {

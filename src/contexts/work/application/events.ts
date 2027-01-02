@@ -7,6 +7,8 @@ export interface WorkEvents {
   taskCreated: { readonly task: Task }
   /** Изменили поля или отменили. */
   taskUpdated: { readonly task: Task }
+  /** Приходит следом за `taskUpdated`, а тот — и после правки уже отменённой задачи. */
+  taskCancelled: { readonly taskId: string }
   taskCompleted: { readonly task: Task; readonly pointsAwarded: number }
   taskRemoved: { readonly taskId: string }
 

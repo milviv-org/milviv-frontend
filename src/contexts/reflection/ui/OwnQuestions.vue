@@ -15,7 +15,7 @@ const emit = defineEmits<{ edit: [question: Question]; remove: [question: Questi
 <template>
   <section class="mv-question-group" aria-labelledby="own-questions">
     <header>
-      <h2 id="own-questions">Свои вопросы</h2>
+      <h3 id="own-questions">Свои вопросы</h3>
       <span>{{ questions.length }} из {{ OWN_QUESTIONS_MAX }}</span>
     </header>
     <p v-if="questions.length >= OWN_QUESTIONS_MAX" class="mv-question-group__limit" role="status">

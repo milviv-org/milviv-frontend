@@ -3,6 +3,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { ref } from 'vue'
 
 import type { User } from '@/contexts/identity'
+import { usePreferences } from '@/contexts/preferences'
 import { useRewards } from '@/contexts/rewards'
 
 import { PlanEditor } from '@/contexts/planning'
@@ -23,6 +24,7 @@ const isMoreOpen = ref(false)
 
 // Каркас появляется один раз — после входа или восстановления сессии.
 void useRewards().balance.refresh()
+usePreferences().start()
 </script>
 
 <template>

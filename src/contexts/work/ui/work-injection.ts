@@ -13,6 +13,7 @@ import type {
 } from '../application/ports'
 import type { ProjectCommands } from '../application/project-commands'
 import type { TaskCommands } from '../application/task-commands'
+import type { Task } from '../domain/task'
 import type { Editors } from './editors'
 import type { TaskPanels } from './task-panels'
 
@@ -29,6 +30,8 @@ export interface Work {
   readonly progress: ProgressCatalog
   readonly parents: ParentCatalog
   readonly today: TodayReader
+  /** Для напоминаний: следить нужно за всеми задачами сразу. */
+  readActiveTasks(signal: AbortSignal): Promise<readonly Task[]>
   readonly events: Pick<EventBus<WorkEvents>, 'subscribe'>
   readonly editors: Editors
   readonly panels: TaskPanels

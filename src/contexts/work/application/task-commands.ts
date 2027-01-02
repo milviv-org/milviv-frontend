@@ -37,6 +37,7 @@ export function createTaskCommands(
     async cancel(task) {
       assertOpen(task)
       events.publish('taskUpdated', { task: await repository.cancel(task.id) })
+      events.publish('taskCancelled', { taskId: task.id })
     },
     async remove({ id }) {
       await repository.remove(id)
