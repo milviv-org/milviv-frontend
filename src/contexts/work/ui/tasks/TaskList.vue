@@ -6,6 +6,7 @@ import ActionConfirm from '../ActionConfirm.vue'
 import type { Parents } from '../use-parents'
 import { useWork } from '../work-injection'
 import { useTaskActions } from './use-task-actions'
+import { taskDelay, taskDoneTime, taskWhen } from './task-when'
 import TaskCard from './TaskCard.vue'
 
 /** Карточки задач со всеми действиями. Список обновит тот, кто его загрузил: useTaskList. */
@@ -13,9 +14,11 @@ const { parents, within } = defineProps<{
   tasks: readonly Task[]
   parents: Parents
   label: string
-  /** Страница, где стоит список: повторять её название в каждой карточке незачем. */
-  within?: 'project' | 'goal'
+  /** Страница, где стоит список: повторять в карточках то, что ясно и так, незачем. */
+  within?: 'project' | 'goal' | 'today' | 'done-today'
 }>()
+
+defineSlots<{ action?(props: { task: Task }): unknown }>()
 
 const { editors, panels } = useWork()
 const { itemActions, complete, askCancel, askRemove } = useTaskActions()
@@ -30,6 +33,10 @@ async function completeHere(task: Task) {
 const projectOf = (task: Task) =>
   within === 'project' ? null : parents.findProject(task.projectId)
 const goalOf = (task: Task) => (within === 'goal' ? null : parents.findGoal(task.goalId))
+function whenOf(task: Task) {
+  if (within === 'today') return taskDelay(task)
+  return within === 'done-today' ? taskDoneTime(task) : taskWhen(task)
+}
 </script>
 
 <template>
@@ -39,12 +46,15 @@ const goalOf = (task: Task) => (within === 'goal' ? null : parents.findGoal(task
         :task
         :project="projectOf(task)"
         :goal="goalOf(task)"
+        :when="whenOf(task)"
         :busy="busyId === task.id && !isAsking"
         @complete="completeHere(task)"
         @edit="editors.tasks.edit(task)"
         @cancel="askCancel(task)"
         @remove="askRemove(task)"
-      />
+      >
+        <template v-if="$slots.action" #action><slot name="action" :task /></template>
+      </TaskCard>
       <li v-if="task.id === completedId" class="mv-task-list__panel">
         <component
           :is="panels.afterCompletion"

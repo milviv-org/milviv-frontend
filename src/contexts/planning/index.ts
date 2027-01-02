@@ -14,6 +14,9 @@ import type { Planning } from './ui/planning-injection'
 
 export type { PlanningEvents }
 export { providePlanning } from './ui/planning-injection'
+/** Часть экрана «Сегодня». */
+export { default as TodayPlans } from './ui/today/TodayPlans.vue'
+export { useTodayPlans } from './ui/today/use-today-plans'
 
 interface PlanningOptions {
   readonly http: HttpClient

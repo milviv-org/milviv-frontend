@@ -1,3 +1,4 @@
+import type { IsoDate } from '@/shared/kernel/iso-date'
 import type { Page } from '@/shared/kernel/page'
 
 import type { Goal } from '../domain/goal'
@@ -9,6 +10,7 @@ import type { ProjectDraft } from '../domain/project-draft'
 import type { WorkStatus } from '../domain/status'
 import type { Task } from '../domain/task'
 import type { TaskDraft } from '../domain/task-draft'
+import type { TodayWork } from '../domain/today'
 
 /** Длиннее сервер не принимает. */
 export const SEARCH_MAX = 100
@@ -59,4 +61,8 @@ export interface ParentCatalog {
 export interface ProgressCatalog {
   projects(signal?: AbortSignal): Promise<ReadonlyMap<string, Progress>>
   goals(signal?: AbortSignal): Promise<ReadonlyMap<string, GoalProgress>>
+}
+
+export interface TodayReader {
+  read(today: IsoDate, signal?: AbortSignal): Promise<TodayWork>
 }

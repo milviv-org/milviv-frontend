@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import IconCalendar from '~icons/lucide/calendar'
 import IconEllipsis from '~icons/lucide/ellipsis'
 import IconFolder from '~icons/lucide/folder-kanban'
@@ -13,19 +13,24 @@ import { AppDifficultyBadge, AppIconButton, AppMenu, AppMenuItem } from '@/share
 import type { GoalRef, ProjectRef } from '../../domain/parents'
 import { isOpen } from '../../domain/status'
 import type { Task } from '../../domain/task'
-import { taskWhen } from './task-when'
+import type { TaskWhen } from './task-when'
 import TaskCheck from './TaskCheck.vue'
 
 const { task } = defineProps<{
   task: Task
   project: ProjectRef | null
   goal: GoalRef | null
+  /** `null` — время понятно и без подписи. */
+  when: TaskWhen | null
   busy: boolean
 }>()
 
 const emit = defineEmits<{ complete: []; edit: []; cancel: []; remove: [] }>()
 
-const when = computed(() => taskWhen(task))
+defineSlots<{
+  /** Кнопка под названием, если на этом экране есть главное действие. */
+  action?(): unknown
+}>()
 
 /** Поощрение — только если задачу выполнили сейчас, а не когда список загрузили. */
 const isRewarded = ref(false)
@@ -51,11 +56,12 @@ watch(
       </RouterLink>
       <div class="mv-task__meta">
         <AppDifficultyBadge :difficulty="task.difficulty" />
-        <span class="mv-task__item" :data-due="when.due">
+        <span v-if="when" class="mv-task__item" :data-due="when.due">
           <IconCalendar v-if="when.due" />{{ when.text }}
         </span>
         <span v-if="project" class="mv-task__item"><IconFolder />{{ project.title }}</span>
         <span v-if="goal" class="mv-task__item"><IconTarget />{{ goal.title }}</span>
+        <div v-if="$slots.action" class="mv-task__action"><slot name="action" /></div>
       </div>
     </div>
     <div class="mv-task__side">

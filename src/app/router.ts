@@ -46,6 +46,7 @@ const HASH_OFFSET = 96
 
 /** Готовые разделы. У остальных пока заглушка. */
 const SECTION_PAGES: Readonly<Record<string, RouteComponent | undefined>> = {
+  today: () => import('./pages/TodayPage.vue'),
   tasks: loadTasksPage,
   projects: loadProjectsPage,
   goals: loadGoalsPage,
