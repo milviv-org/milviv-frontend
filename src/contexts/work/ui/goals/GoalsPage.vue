@@ -2,11 +2,10 @@
 import IconGoal from '~icons/lucide/goal'
 import IconTarget from '~icons/lucide/target'
 
-import { AppButton, AppEmptyState, AppPage, AppPagedList } from '@/shared/ui'
+import { AppButton, AppCreateButton, AppEmptyState, AppPage, AppPagedList } from '@/shared/ui'
 
 import CardGrid from '../CardGrid.vue'
 import CardGridSkeleton from '../CardGridSkeleton.vue'
-import CreateButton from '../CreateButton.vue'
 import { useListFilters } from '../list-filters'
 import { useWork } from '../work-injection'
 import GoalCard from './GoalCard.vue'
@@ -20,7 +19,9 @@ const { data, error, isLoading, reload } = useGoalList(() => page.value)
 <template>
   <AppPage title="Цели" wide>
     <template #actions>
-      <CreateButton label="Создать цель" @click="editors.goals.create()"><IconGoal /></CreateButton>
+      <AppCreateButton label="Создать цель" @click="editors.goals.create()"
+        ><IconGoal
+      /></AppCreateButton>
     </template>
     <AppPagedList v-model:page="page" :data :error :loading="isLoading" @retry="reload">
       <template #default="{ items }">

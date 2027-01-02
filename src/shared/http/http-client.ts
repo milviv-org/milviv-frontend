@@ -8,6 +8,7 @@ export interface RequestOptions {
   /** Пустые значения не отправляются. */
   readonly query?: Readonly<Record<string, QueryValue>>
   readonly body?: unknown
+  readonly headers?: Readonly<Record<string, string>>
   readonly signal?: AbortSignal
   /** Запрос не требует входа: 401 — это ответ по существу (неверный пароль), а не истёкший токен. */
   readonly anonymous?: boolean
@@ -51,14 +52,14 @@ export function createHttpClient(options: HttpClientOptions): HttpClient {
 async function send(
   method: HttpMethod,
   url: string,
-  { body, signal }: RequestOptions,
+  { body, headers, signal }: RequestOptions,
 ): Promise<Response> {
   try {
     return await fetch(url, {
       method,
       credentials: 'same-origin',
       cache: 'no-store', // Личные данные не должны остаться на диске.
-      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers: { ...headers, ...(body !== undefined && { 'Content-Type': 'application/json' }) },
       body: body === undefined ? undefined : JSON.stringify(body),
       signal,
     })

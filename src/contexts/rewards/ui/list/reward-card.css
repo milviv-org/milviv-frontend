@@ -1,0 +1,124 @@
+.mv-reward-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Значок слева, текст и цена рядом, под ними прогресс с кнопкой. */
+.mv-reward {
+  display: grid;
+  grid-template-areas:
+    'icon text side'
+    'icon foot foot';
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-2) 14px;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+/* Сюда привела ссылка из истории. */
+.mv-reward[data-target] {
+  box-shadow: 0 0 0 2px var(--color-focus-ring);
+}
+
+.mv-reward__icon {
+  display: grid;
+  grid-area: icon;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.mv-reward__icon[data-hidden] {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+.mv-reward[data-redeemed] .mv-reward__icon {
+  animation: mv-reward-redeemed var(--duration-reward) var(--ease-spring);
+}
+
+@keyframes mv-reward-redeemed {
+  35% {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    transform: scale(calc(1 + 0.25 * var(--mv-motion))) rotate(calc(-8deg * var(--mv-motion)));
+  }
+}
+
+.mv-reward__text {
+  grid-area: text;
+}
+
+.mv-reward__title {
+  font: var(--font-body-strong);
+  overflow-wrap: anywhere;
+}
+
+.mv-reward__note {
+  color: var(--color-text-muted);
+  font: var(--font-small);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.mv-reward__side {
+  display: flex;
+  grid-area: side;
+  gap: var(--space-1);
+  align-items: center;
+  align-self: start;
+}
+
+.mv-reward__cost {
+  --mv-icon-size: 16px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: var(--font-body-strong);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mv-reward__cost .mv-icon {
+  color: var(--difficulty-legendary);
+}
+
+.mv-reward__foot {
+  display: flex;
+  grid-area: foot;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mv-reward__progress {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font: var(--font-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.mv-reward__progress [data-enough] {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+@media (width < 768px) {
+  .mv-reward__foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

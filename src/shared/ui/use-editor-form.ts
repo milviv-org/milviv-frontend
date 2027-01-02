@@ -1,9 +1,9 @@
 import { ref, type Ref } from 'vue'
 
-import { isAppError } from '@/shared/kernel/app-error'
-import { errorText } from '@/shared/text/error-text'
-import { toast } from '@/shared/ui'
-import { useSubmit } from '@/shared/vue/use-submit'
+import { isAppError } from '../kernel/app-error'
+import { errorText } from '../text/error-text'
+import { toast } from './toast'
+import { useSubmit } from '../vue/use-submit'
 
 interface EditorFormOptions<Field extends string> {
   readonly open: Ref<boolean>

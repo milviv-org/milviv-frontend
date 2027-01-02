@@ -5,6 +5,8 @@ export interface PointsBalance {
   readonly points: { readonly value: number | null }
   /** При сбое остаётся прежнее значение: из-за баланса не стоит мешать работе. */
   refresh(): Promise<void>
+  /** Сервер уже прислал новый баланс вместе с ответом на действие. */
+  set(points: number): void
   /** Нужен при выходе: чужой баланс не должен остаться на экране. */
   clear(): void
 }
@@ -29,6 +31,10 @@ export function createPointsBalance(
       const signal = restart()
       const balance = await reader.balance(signal).catch(() => points.value)
       if (!signal.aborted) points.value = balance
+    },
+    set(value) {
+      restart()
+      points.value = value
     },
     clear() {
       restart()

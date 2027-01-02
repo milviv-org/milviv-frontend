@@ -1,13 +1,18 @@
 <script setup lang="ts">
 import { computed, reactive } from 'vue'
 
-import { AppDatePicker, AppInput, AppSelect, AppTextarea } from '@/shared/ui'
+import {
+  AppDatePicker,
+  AppEditorSheet,
+  AppInput,
+  AppSelect,
+  AppTextarea,
+  useEditorForm,
+} from '@/shared/ui'
 
 import type { Project } from '../../domain/project'
 import type { ProjectDraft } from '../../domain/project-draft'
 import { TITLE_MAX } from '../../domain/text-fields'
-import EditorSheet from '../EditorSheet.vue'
-import { useEditorForm } from '../use-editor-form'
 import { useParents } from '../use-parents'
 import { useWork } from '../work-injection'
 
@@ -37,7 +42,7 @@ const { errors } = form
 </script>
 
 <template>
-  <EditorSheet
+  <AppEditorSheet
     :form
     :title="project ? 'Изменить проект' : 'Новый проект'"
     :action="project ? 'Сохранить' : 'Создать проект'"
@@ -72,5 +77,5 @@ const { errors } = form
       :options="goals"
       :error="errors.goalId ?? (parents.error.value ? 'Список не загрузился' : undefined)"
     />
-  </EditorSheet>
+  </AppEditorSheet>
 </template>

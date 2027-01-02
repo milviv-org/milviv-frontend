@@ -37,13 +37,13 @@ async function start(address: string, signedIn: typeof anna | null) {
 
   const events = createEventBus<IdentityEvents>()
   const session = createIdentity(http, events)
-  const balance = createRewards(http)
+  const rewards = createRewards(http)
   const router = createAppRouter(session, createMemoryHistory())
   const tabs: Pick<BroadcastChannel, 'postMessage' | 'onmessage'> = {
     postMessage: vi.fn(),
     onmessage: null,
   }
-  reactToSession({ events, session, balance, router, tabs })
+  reactToSession({ events, session, rewards, router, tabs })
 
   await router.push(address)
   const currentAddress = () => router.currentRoute.value.fullPath
@@ -51,7 +51,7 @@ async function start(address: string, signedIn: typeof anna | null) {
     tabs.onmessage?.call({} as BroadcastChannel, new MessageEvent('message'))
     await flushPromises()
   }
-  return { server, session, balance, router, tabs, currentAddress, messageFromOtherTab }
+  return { server, session, rewards, router, tabs, currentAddress, messageFromOtherTab }
 }
 
 it('гостя отправляет на вход, а потом возвращает на нужную страницу', async () => {
@@ -74,17 +74,26 @@ it('вошедшему страницу входа не показывает', a
 
 it('при выходе стирает баланс и уведомления, сообщает другим вкладкам', async () => {
   const app = await start('/tasks', anna)
-  await app.balance.refresh()
-  expect(app.balance.points.value).toBe(120)
+  await app.rewards.balance.refresh()
+  expect(app.rewards.balance.points.value).toBe(120)
   toast.show({ kind: 'success', title: 'Задача «Врач» выполнена' })
 
   await app.session.signOut()
   await flushPromises()
   expect(app.session.user.value).toBeNull()
-  expect(app.balance.points.value).toBeNull()
+  expect(app.rewards.balance.points.value).toBeNull()
   expect(toast.items.value).toEqual([])
   expect(app.currentAddress()).toBe('/login')
   expect(app.tabs.postMessage).toHaveBeenCalledOnce()
+})
+
+it('при выходе забывает пароль скрытых наград', async () => {
+  const app = await start('/tasks', anna)
+  await app.rewards.hidden.open('secret-24')
+  expect(app.rewards.hidden.isOpen.value).toBe(true)
+
+  app.session.end('expired')
+  expect(app.rewards.hidden.isOpen.value).toBe(false)
 })
 
 it('об истёкшей сессии говорит и запоминает страницу', async () => {

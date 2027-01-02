@@ -10,6 +10,11 @@ const SECTIONS = [
     title: 'Вопросы рефлексии',
     text: 'Что MILVIV спрашивает после выполнения задачи',
   },
+  {
+    route: 'hidden-rewards',
+    title: 'Скрытые награды',
+    text: 'Пароль, который прячет их от чужих глаз',
+  },
 ]
 </script>
 
@@ -28,6 +33,12 @@ const SECTIONS = [
 </template>
 
 <style>
+.mv-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
 .mv-settings > a {
   display: flex;
   align-items: center;

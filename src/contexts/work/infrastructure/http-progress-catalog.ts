@@ -2,7 +2,7 @@ import type { HttpClient } from '@/shared/http/http-client'
 
 import type { ProgressCatalog } from '../application/ports'
 import type { Progress } from '../domain/progress'
-import { readAll } from './read-pages'
+import { readAll } from '@/shared/http/read-pages'
 
 interface ProgressDto {
   active: number

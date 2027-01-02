@@ -26,8 +26,8 @@ const {
   action: string
   /** Кнопка отказа. Своя нужна, когда «Отмена» звучит двусмысленно: «Оставить». */
   cancel?: string
-  /** `danger` — данные пропадут, `neutral` — останутся, `success` — хорошее завершение. */
-  tone?: 'danger' | 'neutral' | 'success'
+  /** `danger` — данные пропадут, `neutral` — останутся, `success` — завершение, `accent` — приятное. */
+  tone?: 'danger' | 'neutral' | 'success' | 'accent'
   loading?: boolean
 }>()
 
@@ -91,6 +91,11 @@ function onOpenChange(next: boolean) {
 .mv-confirm__icon[data-tone='neutral'] {
   background: var(--color-surface-active);
   color: var(--color-text-muted);
+}
+
+.mv-confirm__icon[data-tone='accent'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
 }
 
 .mv-confirm__icon[data-tone='success'] {

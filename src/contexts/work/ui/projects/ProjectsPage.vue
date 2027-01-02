@@ -2,11 +2,17 @@
 import { computed } from 'vue'
 import IconFolderPlus from '~icons/lucide/folder-plus'
 
-import { AppPage, AppPagedList, AppSelect, AppTabs, type ChoiceOption } from '@/shared/ui'
+import {
+  AppCreateButton,
+  AppPage,
+  AppPagedList,
+  AppSelect,
+  AppTabs,
+  type ChoiceOption,
+} from '@/shared/ui'
 
 import CardGrid from '../CardGrid.vue'
 import CardGridSkeleton from '../CardGridSkeleton.vue'
-import CreateButton from '../CreateButton.vue'
 import { toFilter, useListFilters, type StatusTab } from '../list-filters'
 import { useParents } from '../use-parents'
 import { useWork } from '../work-injection'
@@ -37,9 +43,9 @@ const goals = computed(() =>
 <template>
   <AppPage title="Проекты" wide>
     <template #actions>
-      <CreateButton label="Создать проект" @click="editors.projects.create()">
+      <AppCreateButton label="Создать проект" @click="editors.projects.create()">
         <IconFolderPlus />
-      </CreateButton>
+      </AppCreateButton>
     </template>
     <AppTabs v-model="tab" :tabs="TABS" label="Проекты по статусу">
       <template #aside>

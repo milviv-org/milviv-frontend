@@ -18,7 +18,7 @@ const fraction = computed(() => (total > 0 ? Math.min(Math.max(done / total, 0),
   <ProgressRoot
     class="mv-progress"
     :class="{ 'mv-progress--lg': large }"
-    :model-value="Math.round(fraction * 100)"
+    :model-value="Math.floor(fraction * 100)"
     :aria-label="label"
   >
     <ProgressIndicator class="mv-progress__fill" :style="{ '--value': fraction }" />

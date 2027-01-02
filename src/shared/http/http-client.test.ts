@@ -40,6 +40,15 @@ it('отправляет JSON и только заданные параметр�
   )
 })
 
+it('добавляет заголовки запроса к своим', async () => {
+  fetchMock.mockResolvedValue(json(200, {}))
+  await createClient().client.request('POST', '/rewards', { body: {}, headers: { 'X-Key': '1' } })
+  expect(fetchMock.mock.lastCall?.[1]?.headers).toEqual({
+    'X-Key': '1',
+    'Content-Type': 'application/json',
+  })
+})
+
 it('ответ 204 не разбирает как JSON', async () => {
   fetchMock.mockResolvedValue(new Response(null, { status: 204 }))
   await expect(createClient().client.request('DELETE', '/tasks/1')).resolves.toBeUndefined()

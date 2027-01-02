@@ -2,7 +2,7 @@ import { countOf } from '@/shared/text/number'
 
 import type { Progress } from '../../domain/progress'
 import type { Project } from '../../domain/project'
-import type { Question } from '../use-item-actions'
+import type { Question } from '../question'
 
 export function completeQuestion({ title }: Project, progress: Progress): Question {
   return {

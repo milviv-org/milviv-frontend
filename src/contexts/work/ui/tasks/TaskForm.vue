@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { shallowRef } from 'vue'
 
+import { AppEditorSheet, useEditorForm } from '@/shared/ui'
+
 import type { Task } from '../../domain/task'
 import type { TaskDraft } from '../../domain/task-draft'
-import EditorSheet from '../EditorSheet.vue'
-import { useEditorForm } from '../use-editor-form'
 import { useParents } from '../use-parents'
 import { useWork } from '../work-injection'
 import TaskFields from './TaskFields.vue'
@@ -42,12 +42,12 @@ const { errors } = form
 </script>
 
 <template>
-  <EditorSheet
+  <AppEditorSheet
     :form
     :title="task ? 'Изменить задачу' : 'Новая задача'"
     :action="task ? 'Сохранить' : 'Создать задачу'"
     :subject="`Задачу «${task?.title}»`"
   >
     <TaskFields v-model="draft" :errors :parents />
-  </EditorSheet>
+  </AppEditorSheet>
 </template>

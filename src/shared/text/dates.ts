@@ -7,6 +7,7 @@ const formatter = (options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat('ru-RU', { ...options, timeZone: 'UTC' })
 
 const long = formatter({ weekday: 'short', day: 'numeric', month: 'long' })
+const weekday = formatter({ weekday: 'long' })
 const dayMonth = formatter({ day: 'numeric', month: 'long' })
 const short = formatter({ day: 'numeric', month: 'short' })
 
@@ -18,6 +19,12 @@ export function formatDate(date: IsoDate, today = todayUtc()): string {
 /** «22 октября» */
 export function formatDayMonth(date: IsoDate, today = todayUtc()): string {
   return dayMonth.format(Date.parse(date)) + otherYear(date, today)
+}
+
+/** Заголовок дня в ленте: «Сегодня, 22 октября», «Вчера, 21 октября», «Вторник, 20 октября» */
+export function formatDayHeading(date: IsoDate, today: IsoDate): string {
+  const name = ['сегодня', 'вчера'][daysBetween(date, today)] ?? weekday.format(Date.parse(date))
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)}, ${formatDayMonth(date, today)}`
 }
 
 /** «сегодня», «завтра», «до 31 окт», «просрочено на 2 дня» */

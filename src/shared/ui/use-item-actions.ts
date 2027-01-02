@@ -1,28 +1,24 @@
 import { ref, shallowRef } from 'vue'
 
-import { errorText } from '@/shared/text/error-text'
-import { toast } from '@/shared/ui'
+import { errorText } from '../text/error-text'
+import { toast } from './toast'
 
-export interface Question {
-  readonly kind: 'complete' | 'cancel' | 'remove'
-  readonly title: string
-  /** Последствия: что изменится, что останется. */
-  readonly text: string
-  readonly action: string
+/** Вопрос перед действием. Текст и вид окна каждый контекст добавляет свои. */
+interface Question {
   /** Заголовок уведомления, если сервер не смог. */
   readonly failure: string
 }
 
-interface Pending {
-  readonly question: Question
+interface Pending<Q> {
+  readonly question: Q
   readonly confirm: () => Promise<void>
 }
 
-/** Действия с задачей, проектом или целью: сразу или после вопроса. Показывает вопрос ActionConfirm. */
-export function useItemActions() {
+/** Действия с объектом: сразу или после вопроса. Сам вопрос показывает экран. */
+export function useItemActions<Q extends Question>() {
   const busyId = ref<string>()
   /** Остаётся и после ответа, пока окно исчезает с экрана. */
-  const pending = shallowRef<Pending>()
+  const pending = shallowRef<Pending<Q>>()
   const isAsking = ref(false)
 
   /** О сбое сообщает сама. Возвращает, получилось ли. */
@@ -40,7 +36,7 @@ export function useItemActions() {
     }
   }
 
-  function ask(id: string, question: Question, command: () => Promise<void>) {
+  function ask(id: string, question: Q, command: () => Promise<void>) {
     pending.value = {
       question,
       async confirm() {
@@ -54,4 +50,4 @@ export function useItemActions() {
   return { busyId, pending, isAsking, run, ask }
 }
 
-export type ItemActions = ReturnType<typeof useItemActions>
+export type ItemActions<Q extends Question> = ReturnType<typeof useItemActions<Q>>

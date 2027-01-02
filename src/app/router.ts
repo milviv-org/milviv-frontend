@@ -9,6 +9,7 @@ import {
 import { loadLoginPage, loadRegisterPage, type Session } from '@/contexts/identity'
 
 import { loadQuestionsPage } from '@/contexts/reflection'
+import { loadHiddenRewardsPage, loadRewardsPage } from '@/contexts/rewards'
 import {
   loadGoalPage,
   loadGoalsPage,
@@ -37,11 +38,15 @@ declare module 'vue-router' {
   }
 }
 
+/** Место под шапку телефона, чтобы она не закрыла найденный элемент. */
+const HASH_OFFSET = 96
+
 /** Готовые разделы. У остальных пока заглушка. */
 const SECTION_PAGES: Readonly<Record<string, RouteComponent | undefined>> = {
   tasks: loadTasksPage,
   projects: loadProjectsPage,
   goals: loadGoalsPage,
+  rewards: loadRewardsPage,
   settings: SettingsPage,
 }
 
@@ -92,6 +97,12 @@ const routes: RouteRecordRaw[] = [
     meta: { title: 'Вопросы рефлексии', section: 'settings', parent: 'settings' },
   },
   {
+    path: '/settings/hidden-rewards',
+    name: 'hidden-rewards',
+    component: loadHiddenRewardsPage,
+    meta: { title: 'Скрытые награды', section: 'settings', parent: 'settings' },
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: NotFoundPage,
@@ -103,7 +114,8 @@ export function createAppRouter(session: Pick<Session, 'restore'>, history: Rout
   const router = createRouter({
     history,
     routes,
-    scrollBehavior: (_to, _from, savedPosition) => savedPosition ?? { top: 0 },
+    scrollBehavior: ({ hash }, _from, savedPosition) =>
+      savedPosition ?? (hash ? { el: hash, top: HASH_OFFSET } : { top: 0 }),
   })
 
   router.beforeEach(async (to) => {

@@ -1,3 +1,5 @@
+import type { Page } from '@/shared/kernel/page'
+
 import type { Goal } from '../domain/goal'
 import type { GoalDraft } from '../domain/goal-draft'
 import type { GoalRef, ProjectRef } from '../domain/parents'
@@ -7,12 +9,6 @@ import type { ProjectDraft } from '../domain/project-draft'
 import type { WorkStatus } from '../domain/status'
 import type { Task } from '../domain/task'
 import type { TaskDraft } from '../domain/task-draft'
-
-/** Часть списка. Общее число API не сообщает. */
-export interface Page<Item> {
-  readonly items: readonly Item[]
-  readonly hasNext: boolean
-}
 
 /** Длиннее сервер не принимает. */
 export const SEARCH_MAX = 100
