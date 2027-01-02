@@ -1,0 +1,30 @@
+/* Страница проекта или задачи: на десктопе сводка сбоку, остальное одной колонкой. */
+.mv-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.mv-detail__text {
+  max-width: 640px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (width >= 1024px) {
+  .mv-detail {
+    grid-template-columns: minmax(0, 1fr) 336px;
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .mv-detail > * {
+    grid-column: 1;
+  }
+
+  /* Строк больше, чем разделов: сводка не растягивает ни один из них. */
+  .mv-detail > .mv-detail__side {
+    grid-row: 1 / span 9;
+    grid-column: 2;
+  }
+}

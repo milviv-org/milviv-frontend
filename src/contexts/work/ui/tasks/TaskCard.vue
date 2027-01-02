@@ -8,13 +8,13 @@ import IconPencil from '~icons/lucide/pencil'
 import IconTarget from '~icons/lucide/target'
 import IconTrash from '~icons/lucide/trash-2'
 
-import { formatDeadline, formatMoment } from '@/shared/text/dates'
 import { AppIconButton, AppMenu, AppMenuItem } from '@/shared/ui'
 
 import type { GoalRef, ProjectRef } from '../../domain/parents'
 import { isOpen } from '../../domain/status'
 import type { Task } from '../../domain/task'
 import DifficultyBadge from '../DifficultyBadge.vue'
+import { taskWhen } from './task-when'
 import TaskCheck from './TaskCheck.vue'
 
 const { task } = defineProps<{
@@ -26,13 +26,7 @@ const { task } = defineProps<{
 
 const emit = defineEmits<{ complete: []; edit: []; cancel: []; remove: [] }>()
 
-const when = computed(() => {
-  if (task.status === 'CANCELLED') return { text: 'отменена' }
-  if (task.completedAt) return { text: `выполнена ${formatMoment(task.completedAt)}` }
-  if (!task.deadline) return { text: 'без срока' }
-  const text = formatDeadline(task.deadline)
-  return { text, due: task.overdue ? 'overdue' : text === 'сегодня' ? 'today' : 'later' }
-})
+const when = computed(() => taskWhen(task))
 
 /** Поощрение — только если задачу выполнили сейчас, а не когда список загрузили. */
 const isRewarded = ref(false)
@@ -53,7 +47,9 @@ watch(
   >
     <TaskCheck :task :busy @complete="emit('complete')" />
     <div class="mv-task__body">
-      <span class="mv-task__title">{{ task.title }}</span>
+      <RouterLink class="mv-task__title" :to="{ name: 'task', params: { id: task.id } }">
+        {{ task.title }}
+      </RouterLink>
       <div class="mv-task__meta">
         <DifficultyBadge :difficulty="task.difficulty" />
         <span class="mv-task__item" :data-due="when.due">

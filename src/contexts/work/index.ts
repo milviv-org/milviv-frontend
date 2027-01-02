@@ -13,12 +13,19 @@ import { createHttpProgressCatalog } from './infrastructure/http-progress-catalo
 import { createHttpProjectRepository } from './infrastructure/http-project-repository'
 import { createHttpTaskRepository } from './infrastructure/http-task-repository'
 import { createEditors } from './ui/editors'
+import type { TaskPanels } from './ui/task-panels'
 import type { Work } from './ui/work-injection'
 
 export type { Work, WorkEvents }
 export { provideWork, useWork } from './ui/work-injection'
 
-export function createWork(http: HttpClient, events: EventBus<WorkEvents>): Work {
+interface WorkOptions {
+  readonly http: HttpClient
+  readonly events: EventBus<WorkEvents>
+  readonly panels: TaskPanels
+}
+
+export function createWork({ http, events, panels }: WorkOptions): Work {
   const tasks = createHttpTaskRepository(http)
   const projects = createHttpProjectRepository(http)
   const goals = createHttpGoalRepository(http)
@@ -35,10 +42,12 @@ export function createWork(http: HttpClient, events: EventBus<WorkEvents>): Work
     parents: createHttpParentCatalog(http),
     events,
     editors: createEditors(),
+    panels,
   }
 }
 
 export const loadTasksPage = () => import('./ui/tasks/TasksPage.vue')
+export const loadTaskPage = () => import('./ui/tasks/TaskPage.vue')
 export const loadProjectsPage = () => import('./ui/projects/ProjectsPage.vue')
 export const loadProjectPage = () => import('./ui/projects/ProjectPage.vue')
 export const loadGoalsPage = () => import('./ui/goals/GoalsPage.vue')
