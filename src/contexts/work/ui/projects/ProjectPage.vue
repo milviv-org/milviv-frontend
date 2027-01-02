@@ -70,55 +70,20 @@ const actions = computed<PageAction[]>(() => {
   <AppPage v-else :title="data.project.title" :parent="PARENT" wide actions-below>
     <template #actions><AppActions label="Действия с проектом" :actions /></template>
     <template #details><ProjectBadges :project="data.project" :goal /></template>
-    <div class="mv-project">
-      <AppSection v-if="data.project.description" class="mv-project__about" title="Описание">
-        <p class="mv-project__text">{{ data.project.description }}</p>
+    <div class="mv-detail">
+      <AppSection v-if="data.project.description" title="Описание">
+        <p class="mv-detail__text">{{ data.project.description }}</p>
       </AppSection>
       <ProjectSummary
-        class="mv-project__summary"
+        class="mv-detail__side"
         :project="data.project"
         :progress="data.progress"
         :goal
       />
-      <ProjectTasks
-        class="mv-project__tasks"
-        :project="data.project"
-        :progress="data.progress"
-        :parents
-      />
+      <ProjectTasks :project="data.project" :progress="data.progress" :parents />
     </div>
   </AppPage>
   <ActionConfirm :actions="itemActions" />
 </template>
 
-<style>
-.mv-project {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-}
-
-.mv-project__text {
-  max-width: 640px;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
-
-@media (width >= 1024px) {
-  .mv-project {
-    grid-template-rows: auto 1fr;
-    grid-template-columns: minmax(0, 1fr) 336px;
-    align-items: start;
-    gap: var(--space-8);
-  }
-
-  .mv-project__summary {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-  }
-
-  .mv-project__tasks {
-    grid-column: 1;
-  }
-}
-</style>
+<style src="../detail.css"></style>

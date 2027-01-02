@@ -2,6 +2,12 @@ import type { App } from 'vue'
 import { createWebHistory } from 'vue-router'
 
 import { createIdentity, provideSession, type IdentityEvents } from '@/contexts/identity'
+import {
+  createReflection,
+  provideReflection,
+  ReflectionOffer,
+  TaskReflection,
+} from '@/contexts/reflection'
 import { createRewards, providePointsBalance } from '@/contexts/rewards'
 import { createWork, provideWork, type WorkEvents } from '@/contexts/work'
 import { createBrowserRefreshEnvironment } from '@/shared/http/browser-refresh-environment'
@@ -26,7 +32,11 @@ export function compose(app: App): void {
 
   const session = createIdentity(http, identityEvents)
   const balance = createRewards(http)
-  const work = createWork(http, workEvents)
+  const work = createWork({
+    http,
+    events: workEvents,
+    panels: { afterCompletion: ReflectionOffer, onTaskPage: TaskReflection },
+  })
   const router = createAppRouter(session, createWebHistory())
 
   reactToSession({
@@ -42,5 +52,6 @@ export function compose(app: App): void {
   provideSession(app, session)
   providePointsBalance(app, balance)
   provideWork(app, work)
+  provideReflection(app, createReflection(http))
   app.use(router)
 }

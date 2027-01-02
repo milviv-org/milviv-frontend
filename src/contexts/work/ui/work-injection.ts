@@ -13,6 +13,7 @@ import type {
 import type { ProjectCommands } from '../application/project-commands'
 import type { TaskCommands } from '../application/task-commands'
 import type { Editors } from './editors'
+import type { TaskPanels } from './task-panels'
 
 /** Всё, что нужно экранам контекста. Менять данные можно только через `commands`. */
 export interface Work {
@@ -28,6 +29,7 @@ export interface Work {
   readonly parents: ParentCatalog
   readonly events: Pick<EventBus<WorkEvents>, 'subscribe'>
   readonly editors: Editors
+  readonly panels: TaskPanels
 }
 
 export const { provide: provideWork, use: useWork } = createInjection<Work>('Work')

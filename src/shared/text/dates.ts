@@ -41,6 +41,13 @@ export function formatMoment(instant: string, now = new Date()): string {
   return date === today ? `сегодня, ${time}` : formatDate(date, today)
 }
 
+/** «сегодня, 17:00» или «пн, 19 октября, 17:00» */
+export function formatDateTime(instant: string, now = new Date()): string {
+  const { date, time } = toLocalTime(instant)
+  const today = toLocalTime(now).date
+  return `${date === today ? 'сегодня' : formatDate(date, today)}, ${time}`
+}
+
 function otherYear(date: IsoDate, today: IsoDate): string {
   const year = date.slice(0, 4)
   return year === today.slice(0, 4) ? '' : ` ${year}`

@@ -24,10 +24,16 @@
 }
 
 .mv-task__title {
+  align-self: flex-start;
+  color: var(--color-text);
   overflow-wrap: anywhere;
   font-weight: 500;
   text-decoration: line-through 1.5px transparent;
   transition: text-decoration-color var(--duration-base) var(--ease-standard);
+}
+
+.mv-task__title:hover {
+  color: var(--color-accent);
 }
 
 .mv-task__meta {

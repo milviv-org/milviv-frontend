@@ -5,7 +5,7 @@ import type { WorkEvents } from '../application/events'
 import { useWork } from './work-injection'
 
 /** Объект страницы удалили — возвращает к списку. Кнопка «Назад» на пустую страницу не приведёт. */
-export function useLeaveWhenRemoved<Name extends 'projectRemoved' | 'goalRemoved'>(
+export function useLeaveWhenRemoved<Name extends 'taskRemoved' | 'projectRemoved' | 'goalRemoved'>(
   event: Name,
   isCurrent: (payload: WorkEvents[Name]) => boolean,
   listRoute: string,

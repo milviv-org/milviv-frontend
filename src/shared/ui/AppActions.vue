@@ -12,8 +12,8 @@ export interface PageAction {
   readonly title: string
   readonly icon: Component
   readonly run: () => void
-  /** `quiet` — редкое действие, `danger` — удаление, ставится последним. */
-  readonly tone?: 'quiet' | 'danger'
+  /** `primary` — главное на странице, `quiet` — редкое действие, `danger` — удаление, ставится последним. */
+  readonly tone?: 'primary' | 'quiet' | 'danger'
 }
 
 /** Действия с объектом, которому посвящена страница: кнопки на десктопе, меню «⋯» на телефоне. */
@@ -22,6 +22,8 @@ defineProps<{
   label: string
   actions: readonly PageAction[]
 }>()
+
+const VARIANTS = { primary: 'primary', quiet: 'ghost' } as const
 
 const isDesktop = useMediaQuery('(width >= 1024px)')
 </script>
@@ -37,7 +39,7 @@ const isDesktop = useMediaQuery('(width >= 1024px)')
       >
         <component :is="icon" />
       </AppIconButton>
-      <AppButton v-else :variant="tone === 'quiet' ? 'ghost' : 'secondary'" @click="run">
+      <AppButton v-else :variant="tone ? VARIANTS[tone] : 'secondary'" @click="run">
         <component :is="icon" />{{ title }}
       </AppButton>
     </template>

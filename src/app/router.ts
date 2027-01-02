@@ -8,16 +8,19 @@ import {
 
 import { loadLoginPage, loadRegisterPage, type Session } from '@/contexts/identity'
 
+import { loadQuestionsPage } from '@/contexts/reflection'
 import {
   loadGoalPage,
   loadGoalsPage,
   loadProjectPage,
   loadProjectsPage,
+  loadTaskPage,
   loadTasksPage,
 } from '@/contexts/work'
 
 import NotFoundPage from './pages/NotFoundPage.vue'
 import SectionStub from './pages/SectionStub.vue'
+import SettingsPage from './pages/SettingsPage.vue'
 import { returnQuery } from './return-address'
 import { ALL_SECTIONS } from './sections'
 
@@ -39,6 +42,7 @@ const SECTION_PAGES: Readonly<Record<string, RouteComponent | undefined>> = {
   tasks: loadTasksPage,
   projects: loadProjectsPage,
   goals: loadGoalsPage,
+  settings: SettingsPage,
 }
 
 const routes: RouteRecordRaw[] = [
@@ -61,6 +65,13 @@ const routes: RouteRecordRaw[] = [
     meta: { title, section: name },
   })),
   {
+    path: '/tasks/:id',
+    name: 'task',
+    component: loadTaskPage,
+    props: true,
+    meta: { title: 'Задача', section: 'tasks', parent: 'tasks' },
+  },
+  {
     path: '/projects/:id',
     name: 'project',
     component: loadProjectPage,
@@ -73,6 +84,12 @@ const routes: RouteRecordRaw[] = [
     component: loadGoalPage,
     props: true,
     meta: { title: 'Цель', section: 'goals', parent: 'goals' },
+  },
+  {
+    path: '/settings/reflection',
+    name: 'reflection-questions',
+    component: loadQuestionsPage,
+    meta: { title: 'Вопросы рефлексии', section: 'settings', parent: 'settings' },
   },
   {
     path: '/:pathMatch(.*)*',
