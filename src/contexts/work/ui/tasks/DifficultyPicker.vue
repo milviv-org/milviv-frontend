@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { AppDifficultyBadge } from '@/shared/ui'
 import { useId } from 'vue'
 
 import { countOf } from '@/shared/text/number'
 
-import { defaultPoints, DIFFICULTIES, type Difficulty } from '../../domain/difficulty'
-import DifficultyBadge from '../DifficultyBadge.vue'
+import { DIFFICULTIES, type Difficulty } from '@/shared/kernel/difficulty'
+import { defaultPoints } from '../../domain/difficulty'
 
 const model = defineModel<Difficulty>({ required: true })
 
@@ -18,7 +19,7 @@ const pointsText = (difficulty: Difficulty) =>
     <legend class="mv-field__label">Сложность</legend>
     <label v-for="level in DIFFICULTIES" :key="level" class="mv-levels__item" :data-level="level">
       <input v-model="model" type="radio" :name :value="level" class="mv-sr-only" />
-      <DifficultyBadge :difficulty="level" />
+      <AppDifficultyBadge :difficulty="level" />
       <span class="mv-small mv-muted">{{ pointsText(level) }}</span>
     </label>
   </fieldset>

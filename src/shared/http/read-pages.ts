@@ -31,12 +31,12 @@ export async function readPage<Dto>(
 export async function readAll<Dto>(
   http: HttpClient,
   path: string,
-  signal?: AbortSignal,
+  { query, signal }: Pick<PageRequest, 'query' | 'signal'> = {},
 ): Promise<Dto[]> {
   const all: Dto[] = []
   for (;;) {
     const { items } = await http.request<ListResponse<Dto>>('GET', path, {
-      query: { limit: MAX_LIMIT, offset: all.length },
+      query: { ...query, limit: MAX_LIMIT, offset: all.length },
       signal,
     })
     all.push(...items)

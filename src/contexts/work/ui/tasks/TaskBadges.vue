@@ -3,10 +3,9 @@ import { computed } from 'vue'
 import IconCalendar from '~icons/lucide/calendar'
 
 import { countOf } from '@/shared/text/number'
-import { AppBadge } from '@/shared/ui'
+import { AppBadge, AppDifficultyBadge } from '@/shared/ui'
 
 import type { Task } from '../../domain/task'
-import DifficultyBadge from '../DifficultyBadge.vue'
 import { TASK_STATUS } from './task-status'
 import { taskWhen } from './task-when'
 
@@ -20,7 +19,7 @@ const points = computed(() => countOf(task.points, ['балл', 'балла', '�
 <template>
   <div class="mv-task__meta" :data-level="task.difficulty">
     <AppBadge :tone="status.tone">{{ status.name }}</AppBadge>
-    <DifficultyBadge :difficulty="task.difficulty" />
+    <AppDifficultyBadge :difficulty="task.difficulty" />
     <span v-if="task.status === 'CANCELLED'">{{ points }} — не начислены</span>
     <span v-else class="mv-task__points">{{ points }}</span>
     <span v-if="task.status !== 'CANCELLED'" class="mv-task__item" :data-due="when.due">
@@ -28,7 +27,5 @@ const points = computed(() => countOf(task.points, ['балл', 'балла', '�
     </span>
   </div>
 </template>
-
-<style src="../difficulty.css"></style>
 
 <style src="./task-card.css"></style>

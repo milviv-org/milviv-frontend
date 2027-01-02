@@ -9,12 +9,15 @@ import { formatDate } from '../text/dates'
 import AppCalendar from './AppCalendar.vue'
 import AppClearButton from './AppClearButton.vue'
 import AppField from './AppField.vue'
+// Второй <style src> с общим файлом Vue-плагин путает с первым, поэтому импорт.
+import './chip.css'
 
 /** Выбор дня. Дату всегда можно очистить, тогда модель — `null`. */
 const { today = todayUtc() } = defineProps<{
   label: string
   /** Текст пустого поля: «Без срока». */
   placeholder: string
+  hint?: string
   error?: string
   optional?: boolean
   /** По умолчанию — по UTC, как считает сроки сервер. Для времени на часах нужен местный день. */
@@ -40,7 +43,7 @@ function pick(date: IsoDate) {
 </script>
 
 <template>
-  <AppField v-slot="{ control }" :label :error :optional>
+  <AppField v-slot="{ control }" :label :hint :error :optional>
     <PopoverRoot v-model:open="isOpen">
       <PopoverTrigger
         class="mv-input mv-date"

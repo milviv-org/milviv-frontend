@@ -5,8 +5,9 @@ import IconUndo from '~icons/lucide/undo-2'
 
 import { AppButton, AppInput } from '@/shared/ui'
 
-import { defaultPoints, type Difficulty } from '../../domain/difficulty'
-import { DIFFICULTY_NAMES } from '../difficulty-names'
+import type { Difficulty } from '@/shared/kernel/difficulty'
+import { DIFFICULTY_NAMES } from '@/shared/text/difficulty-names'
+import { defaultPoints } from '../../domain/difficulty'
 
 const { difficulty } = defineProps<{ difficulty: Difficulty; error?: string }>()
 

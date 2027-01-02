@@ -1,14 +1,4 @@
-/** Уровни по возрастанию ценности. */
-export const DIFFICULTIES = [
-  'NOVICE',
-  'APPRENTICE',
-  'ADEPT',
-  'EXPERT',
-  'MASTER',
-  'LEGENDARY',
-] as const
-
-export type Difficulty = (typeof DIFFICULTIES)[number]
+import type { Difficulty } from '@/shared/kernel/difficulty'
 
 const DEFAULT_POINTS: Readonly<Record<Difficulty, number>> = {
   NOVICE: 2,

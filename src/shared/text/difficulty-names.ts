@@ -1,4 +1,4 @@
-import type { Difficulty } from '../domain/difficulty'
+import type { Difficulty } from '../kernel/difficulty'
 
 export const DIFFICULTY_NAMES: Readonly<Record<Difficulty, string>> = {
   NOVICE: 'Новичок',

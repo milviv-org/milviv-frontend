@@ -45,25 +45,6 @@
   border-bottom: 1px solid var(--color-border);
 }
 
-.mv-chip {
-  height: 28px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--color-surface-hover);
-  font: var(--font-label);
-  cursor: pointer;
-}
-
-.mv-chip:hover {
-  background: var(--color-surface-active);
-}
-
-.mv-chip[aria-pressed='true'] {
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-}
-
 .mv-cal {
   width: 280px;
 }

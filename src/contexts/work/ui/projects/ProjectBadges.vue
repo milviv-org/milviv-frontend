@@ -2,11 +2,10 @@
 import { computed } from 'vue'
 import IconTarget from '~icons/lucide/target'
 
-import { AppBadge } from '@/shared/ui'
+import { AppBadge, AppDifficultyBadge } from '@/shared/ui'
 
 import type { GoalRef } from '../../domain/parents'
 import type { Project } from '../../domain/project'
-import DifficultyBadge from '../DifficultyBadge.vue'
 import { PROJECT_STATUS } from './project-status'
 import ProjectDue from './ProjectDue.vue'
 
@@ -17,7 +16,7 @@ const status = computed(() => PROJECT_STATUS[project.status])
 <template>
   <div class="mv-project-badges">
     <AppBadge :tone="status.tone">{{ status.name }}</AppBadge>
-    <DifficultyBadge v-if="project.difficulty" :difficulty="project.difficulty" />
+    <AppDifficultyBadge v-if="project.difficulty" :difficulty="project.difficulty" />
     <ProjectDue :project />
     <span v-if="goal" class="mv-project-due">
       <IconTarget />

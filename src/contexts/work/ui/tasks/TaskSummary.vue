@@ -7,6 +7,8 @@ import { defaultPoints } from '../../domain/difficulty'
 import type { GoalRef, ProjectRef } from '../../domain/parents'
 import type { Task } from '../../domain/task'
 import { taskWhen } from './task-when'
+// Второй <style src> с общим файлом Vue-плагин путает с первым, поэтому импорт.
+import './task-card.css'
 
 const { task } = defineProps<{
   task: Task
@@ -58,5 +60,3 @@ const pointsNote = computed(() =>
 </template>
 
 <style src="../summary.css"></style>
-
-<style src="./task-card.css"></style>

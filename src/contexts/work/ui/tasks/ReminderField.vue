@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 import { toInstant, toLocalTime } from '@/shared/kernel/local-time'
-import { AppDatePicker, AppSelect } from '@/shared/ui'
+import { AppDatePicker, AppTimeSelect } from '@/shared/ui'
 
 defineProps<{ error?: string }>()
 
@@ -10,10 +10,6 @@ defineProps<{ error?: string }>()
 const model = defineModel<string | null>({ required: true })
 
 const DEFAULT_TIME = '09:00'
-const HALF_HOURS = Array.from({ length: 48 }, (_, index) => {
-  const hours = String(Math.floor(index / 2)).padStart(2, '0')
-  return `${hours}:${index % 2 ? '30' : '00'}`
-})
 
 const local = computed(() => (model.value ? toLocalTime(model.value) : null))
 
@@ -25,18 +21,11 @@ const date = computed({
 })
 
 const time = computed({
-  get: () => local.value?.time ?? null,
+  get: () => local.value?.time ?? DEFAULT_TIME,
   set(next) {
-    if (local.value && next) model.value = toInstant({ date: local.value.date, time: next })
+    if (local.value) model.value = toInstant({ date: local.value.date, time: next })
   },
 })
-
-/** Время могли задать не через эту форму, поэтому «09:10» тоже должно быть в списке. */
-const times = computed(() =>
-  [...new Set([...HALF_HOURS, ...(time.value ? [time.value] : [])])]
-    .sort()
-    .map((value) => ({ value, label: value })),
-)
 </script>
 
 <template>
@@ -49,13 +38,12 @@ const times = computed(() =>
       :today="toLocalTime(new Date()).date"
       optional
     />
-    <AppSelect
+    <AppTimeSelect
       v-if="date"
       v-model="time"
       class="mv-reminder__time"
       label="Время напоминания"
       hide-label
-      :options="times"
     />
   </div>
 </template>

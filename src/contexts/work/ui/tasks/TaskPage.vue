@@ -71,8 +71,8 @@ const actions = computed<PageAction[]>(() => {
 /** После выполнения главное на странице — ответы. */
 const parts = computed(() =>
   task.value?.status === 'COMPLETED'
-    ? (['reflection', 'summary', 'description'] as const)
-    : (['summary', 'description', 'reflection'] as const),
+    ? (['reflection', 'summary', 'description', 'plans'] as const)
+    : (['summary', 'description', 'plans', 'reflection'] as const),
 )
 </script>
 
@@ -102,7 +102,7 @@ const parts = computed(() =>
       </AppButton>
     </template>
     <div class="mv-detail">
-      <!-- Ключи сохраняют раздел рефлексии при перестановке: он не загружается заново. -->
+      <!-- Ключи сохраняют разделы при перестановке: они не загружаются заново. -->
       <template v-for="part in parts" :key="part">
         <TaskSummary
           v-if="part === 'summary'"
@@ -114,8 +114,16 @@ const parts = computed(() =>
         <AppSection v-else-if="part === 'description' && task.description" title="Описание">
           <p class="mv-detail__text">{{ task.description }}</p>
         </AppSection>
+        <div v-else-if="part === 'plans'" class="mv-detail__plans">
+          <component
+            :is="panels.plansSection"
+            :task-id="id"
+            :task-title="task.title"
+            :status="task.status"
+          />
+        </div>
         <div v-else-if="part === 'reflection'">
-          <component :is="panels.onTaskPage" :task-id="id" :status="task.status" />
+          <component :is="panels.reflectionSection" :task-id="id" :status="task.status" />
         </div>
       </template>
     </div>

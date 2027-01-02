@@ -19,7 +19,7 @@ const PATH = '/rewards'
 export function createHttpRewardRepository(http: HttpClient): RewardRepository {
   return {
     async list(signal) {
-      return (await readAll<RewardDto>(http, PATH, signal)).map(toReward)
+      return (await readAll<RewardDto>(http, PATH, { signal })).map(toReward)
     },
     async get(id) {
       return toReward(await http.request<RewardDto>('GET', `${PATH}/${id}`))

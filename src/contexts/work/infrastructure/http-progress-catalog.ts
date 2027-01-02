@@ -18,12 +18,12 @@ export function createHttpProgressCatalog(http: HttpClient): ProgressCatalog {
   return {
     async projects(signal) {
       type Dto = { projectId: string; progress: ProgressDto }
-      const items = await readAll<Dto>(http, '/statistics/projects', signal)
+      const items = await readAll<Dto>(http, '/statistics/projects', { signal })
       return new Map(items.map((item) => [item.projectId, toProgress(item.progress)]))
     },
     async goals(signal) {
       type Dto = { goalId: string; projects: number; progress: ProgressDto }
-      const items = await readAll<Dto>(http, '/statistics/goals', signal)
+      const items = await readAll<Dto>(http, '/statistics/goals', { signal })
       return new Map(
         items.map(({ goalId, projects, progress }) => [
           goalId,
